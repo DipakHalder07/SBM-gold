@@ -2,7 +2,7 @@ import Link from "next/link";
 import { posts } from "@/lib/blog";
 
 export default function BlogSection() {
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = posts.slice(0, 2);
 
   return (
     <section id="blog" className="home_news pos-rel">

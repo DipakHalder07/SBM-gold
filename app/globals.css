@@ -3017,3 +3017,72 @@ body .footer .footer--credit a {
   clip-path: none !important;
 }
 
+/* ==========================================================================
+   MOBILE CONTAINER & CARD SIDE SPACING (<= 47.9375em / 767px)
+   Consistent 16px horizontal outer margin across all mobile sections & cards.
+   ========================================================================== */
+@media screen and (max-width: 47.9375em) {
+  body .inner,
+  body .home_mission .inner {
+    width: calc(100% - 32px);
+    min-width: auto;
+  }
+
+  body .header > .inner {
+    width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  body .gnav_btn {
+    right: 16px !important;
+  }
+
+  body .hero--cont .cont--inner {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+  }
+
+  body .home_about .ttl-en,
+  body .home_products .ttl-en {
+    padding-left: 16px;
+  }
+
+  body .home_company .ttl-en {
+    padding-right: 16px;
+  }
+
+  /* Products: remove the 85% inner cap that shrank cards to ~73% screen width */
+  body .home_products .contarea {
+    max-width: 100%;
+    width: 100%;
+    gap: 2.25rem;
+  }
+
+  body .home_products .cont--wrap {
+    padding: 1.125rem 0.75rem 1.75rem;
+  }
+
+  body .home_products .cont--wrap .txtarea {
+    padding: 0 0.5rem;
+  }
+
+  /* Company: override desktop 4rem side padding on phones */
+  body .home_company .contarea {
+    padding: 0 16px;
+  }
+
+  body .home_company .cont--wrap {
+    padding: 1.25rem 1.25rem;
+  }
+
+  /* Blog card: trim inner side padding so content is not double-indented */
+  body .home_news--wrap {
+    padding: 2rem 1.25rem 5.5rem;
+  }
+
+  body .home_news--wrap .btn {
+    right: 1.25rem;
+  }
+}
+

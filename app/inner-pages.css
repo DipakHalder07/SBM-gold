@@ -2012,6 +2012,10 @@ body .ip .contact_form--note {
     padding-top: 5.7142857143rem;
   }
 
+  .ip-wrap {
+    padding: 0 16px;
+  }
+
   .ip-section,
   .ip-blog {
     padding: 4rem 0;

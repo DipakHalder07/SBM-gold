@@ -177,8 +177,8 @@ export const products: Product[] = [
       "SBM GOLD uPVC pipes are high-pressure solvent weld plumbing pipes made to IS:4985. They are MCGM approved for potable water and cost 40–50% less than G.I.",
       "The range also covers the field, with agri, boring and drip irrigation pipes.",
     ],
-    image: "/images/sbm/product-upvc-pipes.jpg",
-    imageAlt: "SBM GOLD uPVC pipes",
+    image: "/images/sbm/product-upvc-pipes.jpg?v=2",
+    imageAlt: "SBM GOLD uPVC plumbing pipe",
     gallery: [
       { src: "/images/sbm/recruit-slide-06.jpg", alt: "Drip irrigation line watering seedlings" },
       { src: "/images/sbm/recruit-slide-05.jpg", alt: "Bundles of SBM GOLD pipes in blue packaging" },

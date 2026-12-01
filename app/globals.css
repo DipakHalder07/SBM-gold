@@ -3084,5 +3084,16 @@ body .footer .footer--credit a {
   body .home_news--wrap .btn {
     right: 1.25rem;
   }
+
+  /* Match 3:2 product photo framing on Strengths mobile cards so tall bags/pipes aren't cropped */
+  body .home_feature .cont--wrap {
+    height: auto;
+    min-height: 41.4285714286rem;
+    padding-bottom: 2.5rem;
+  }
+
+  body .home_feature .cont--wrap .imgarea {
+    aspect-ratio: 3 / 2;
+  }
 }
 

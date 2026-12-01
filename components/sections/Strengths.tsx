@@ -51,11 +51,11 @@ export default function Strengths() {
               <img
                 loading="lazy"
                 decoding="async"
-                src="/images/sbm/feature-02.jpg?v=2"
-                width="800"
-                height="600"
+                src="/images/sbm/feature-05.jpg"
+                width="1000"
+                height="750"
                 className="img-cover"
-                alt="SBM GOLD water tanks and piping systems"
+                alt="Weather-sealed white SBM GOLD uPVC windows and doors on a home veranda"
               />
             </div>
             <div className="txtarea">
@@ -85,11 +85,11 @@ export default function Strengths() {
               <img
                 loading="lazy"
                 decoding="async"
-                src="/images/sbm/feature-03.jpg"
-                width="800"
-                height="600"
+                src="/images/sbm/product-water-tank-centered.jpg"
+                width="1200"
+                height="800"
                 className="img-cover"
-                alt="Wood-finish uPVC window overlooking hills at sunset"
+                alt="SBM GOLD multi-layer food-grade water tanks in green, blue, black and white"
               />
             </div>
             <div className="txtarea">
@@ -122,11 +122,11 @@ export default function Strengths() {
               <img
                 loading="lazy"
                 decoding="async"
-                src="/images/sbm/feature-04.jpg"
-                width="800"
-                height="600"
+                src="/images/sbm/product-hdpe-pipes-centered.jpg"
+                width="1200"
+                height="800"
                 className="img-cover"
-                alt="uPVC sliding doors opening onto a dining room"
+                alt="SBM GOLD HDPE pipes for plumbing, agriculture and water supply lines"
               />
             </div>
             <div className="txtarea">
@@ -159,11 +159,11 @@ export default function Strengths() {
               <img
                 loading="lazy"
                 decoding="async"
-                src="/images/sbm/feature-05.jpg"
-                width="800"
-                height="600"
+                src="/images/sbm/product-wall-putty-centered.jpg"
+                width="1200"
+                height="800"
                 className="img-cover"
-                alt="White uPVC windows and doors on a home veranda"
+                alt="SBM GOLD white cement based wall putty bags"
               />
             </div>
             <div className="txtarea">

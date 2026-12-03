@@ -143,8 +143,8 @@ export const posts: BlogPost[] = [
     "title": "The Cost of Choosing the Cheapest Material",
     "excerpt": "A cheaper material doesn’t always mean a cheaper building. Sometimes, it simply means the bigger bill comes later.",
     "category": "Building Insights",
-    "image": "/images/sbm/gallery-06.jpg",
-    "imageAlt": "Installers fitting uPVC windows on a new house",
+    "image": "/images/sbm/gallery-06.jpg?v=5",
+    "imageAlt": "SBM GOLD warehouse staff carrying packaged profiles and pipes",
     "product": "upvc-agri-pipes",
     "date": "2026.11.17",
     "body": [

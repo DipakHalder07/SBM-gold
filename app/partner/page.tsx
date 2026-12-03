@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
   "Become a Partner",
   "Become an SBM GOLD distributor, dealer or project partner and sell uPVC, WPC, pipes, water tanks and wall putty across Eastern India.",
   "/partner",
-  "/images/sbm/gallery-06.jpg",
+  "/images/sbm/gallery-06.jpg?v=5",
 );
 
 const ICON_PROPS = {
@@ -97,7 +97,7 @@ export default function PartnerPage() {
       <PageIntro
         word="Partner"
         title="Grow With SBM GOLD"
-        image="/images/sbm/gallery-06.jpg"
+        image="/images/sbm/gallery-06.jpg?v=5"
         crumbs={[{ label: "Become a Partner" }]}
       />
 

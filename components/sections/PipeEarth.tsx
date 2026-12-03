@@ -80,7 +80,7 @@ export default function PipeEarth() {
               <img
                 loading="lazy"
                 decoding="async"
-                src={`/images/sbm/gallery-0${num}.jpg?v=4`}
+                src={`/images/sbm/gallery-0${num}.jpg?v=5`}
                 width="640"
                 height="427"
                 className="img-cover"

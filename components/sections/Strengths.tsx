@@ -122,7 +122,7 @@ export default function Strengths() {
               <img
                 loading="lazy"
                 decoding="async"
-                src="/images/sbm/product-hdpe-pipes-centered.jpg"
+                src="/images/sbm/product-hdpe-pipes-centered.jpg?v=2"
                 width="1200"
                 height="800"
                 className="img-cover"

@@ -133,8 +133,8 @@ export const products: Product[] = [
       "SBM GOLD HDPE pipes are manufactured to IS:4984 in sizes from 20mm to 630mm. Butt-welded, seamless joints keep the line leak-free from end to end.",
       "In 2023, SBM GOLD became the first company in North East India to manufacture 450mm HDPE pipes.",
     ],
-    image: "/images/sbm/product-hdpe-pipes-centered.jpg",
-    imageAlt: "SBM GOLD HDPE pipes",
+    image: "/images/sbm/product-hdpe-pipes-centered.jpg?v=2",
+    imageAlt: "Stacked SBM GOLD blue-striped HDPE pipes ready for dispatch",
     gallery: [
       { src: "/images/sbm/emblem-03.jpg", alt: "Inspector checking an SBM GOLD HDPE pipe with a caliper" },
       { src: "/images/sbm/emblem-02.jpg", alt: "SBM GOLD engineer with stacked HDPE pipes" },

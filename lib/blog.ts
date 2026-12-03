@@ -659,7 +659,7 @@ export const posts: BlogPost[] = [
     title: "How to Choose the Right uPVC Window for Your Home",
     excerpt: "Sliding, casement or tilt & turn? Here is how the main window styles differ and where each one works best.",
     category: "Doors & Windows",
-    image: "/images/sbm/gallery-04.jpg",
+    image: "/images/sbm/blog-choosing-windows.jpg",
     imageAlt: "Bright living room with large windows looking onto a garden",
     product: "upvc-windows-doors",
     date: "2026.11.02",

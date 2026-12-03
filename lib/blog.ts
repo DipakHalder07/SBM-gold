@@ -748,8 +748,8 @@ export const posts: BlogPost[] = [
     title: "Choosing a Water Tank: Capacity, Layers and Colour",
     excerpt: "Three simple questions that help you pick a tank that suits your home or building.",
     category: "Water Tanks",
-    image: "/images/sbm/feature-02.jpg?v=2",
-    imageAlt: "Green SBM GOLD water tank with pipes",
+    image: "/images/sbm/feature-02.jpg?v=3",
+    imageAlt: "SBM GOLD water tanks in black, blue, white, orange and green",
     product: "water-tanks",
     date: "2026.10.05",
     body: [

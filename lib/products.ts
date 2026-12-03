@@ -223,7 +223,7 @@ export const products: Product[] = [
     image: "/images/sbm/product-water-tank-centered.jpg",
     imageAlt: "SBM GOLD water tanks in green, blue, black and white",
     gallery: [
-      { src: "/images/sbm/feature-02.jpg?v=2", alt: "Green SBM GOLD water tank with pipes" },
+      { src: "/images/sbm/feature-02.jpg?v=3", alt: "SBM GOLD water tanks in black, blue, white, orange and green" },
       { src: "/images/sbm/emblem-04.jpg", alt: "SBM GOLD engineer with finished water tanks" },
     ],
     features: [

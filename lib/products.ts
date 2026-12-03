@@ -224,7 +224,7 @@ export const products: Product[] = [
     imageAlt: "SBM GOLD water tanks in green, blue, black and white",
     gallery: [
       { src: "/images/sbm/feature-02.jpg?v=3", alt: "SBM GOLD water tanks in black, blue, white, orange and green" },
-      { src: "/images/sbm/emblem-04.jpg", alt: "SBM GOLD engineer with finished water tanks" },
+      { src: "/images/sbm/emblem-04.jpg?v=2", alt: "Roto-moulding machine and water tank moulds at the SBM GOLD factory" },
     ],
     features: [
       {

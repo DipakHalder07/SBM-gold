@@ -136,7 +136,7 @@ export const products: Product[] = [
     image: "/images/sbm/product-hdpe-pipes-centered.jpg?v=2",
     imageAlt: "Stacked SBM GOLD blue-striped HDPE pipes ready for dispatch",
     gallery: [
-      { src: "/images/sbm/emblem-03.jpg", alt: "Inspector checking an SBM GOLD HDPE pipe with a caliper" },
+      { src: "/images/sbm/emblem-03.jpg?v=2", alt: "Tensile strength testing of an SBM GOLD HDPE pipe specimen in the QC lab" },
       { src: "/images/sbm/emblem-02.jpg", alt: "SBM GOLD engineer with stacked HDPE pipes" },
       { src: "/images/sbm/emblem-01.jpg", alt: "HDPE pipe extrusion line at the SBM GOLD plant" },
     ],

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./inner-pages.css";
+import JsonLd from "@/components/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -15,18 +17,51 @@ export const viewport: Viewport = {
   initialScale: 1.0,
   maximumScale: 2.0,
   userScalable: true,
+  themeColor: "#951F17",
 };
+
+const DESCRIPTION =
+  "SBM GOLD makes uPVC doors & windows profiles, WPC door frames, HDPE & uPVC pipes, water tanks and wall putty in Siliguri. ISO & BIS certified.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sbmgold.com"),
   title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
-  description:
-    "SBM GOLD manufactures uPVC profiles for doors & windows, WPC door frames, HDPE & uPVC pipes, water tanks and wall putty in Siliguri, West Bengal. ISO & BIS certified, 300+ dealers.",
+  description: DESCRIPTION,
+  applicationName: "SBM GOLD",
+  keywords: [
+    "SBM GOLD",
+    "uPVC profiles",
+    "uPVC windows and doors",
+    "WPC door frames",
+    "HDPE pipes",
+    "uPVC pipes",
+    "water tanks",
+    "wall putty",
+    "Siliguri",
+    "West Bengal",
+    "North East India",
+  ],
+  authors: [{ name: "SBM GOLD", url: "https://www.sbmgold.com" }],
+  creator: "SBM GOLD",
+  publisher: "SBM Pipe Industries Private Limited",
+  category: "Building materials",
+  manifest: "/manifest.webmanifest",
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "SBM GOLD",
-    description:
-      "SBM GOLD manufactures uPVC profiles for doors & windows, WPC door frames, HDPE & uPVC pipes, water tanks and wall putty in Siliguri, West Bengal. ISO & BIS certified, 300+ dealers.",
+    title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
+    description: DESCRIPTION,
     url: "https://www.sbmgold.com/",
     siteName: "SBM GOLD",
     images: [
@@ -43,14 +78,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
-    description:
-      "SBM GOLD manufactures uPVC profiles for doors & windows, WPC door frames, HDPE & uPVC pipes, water tanks and wall putty in Siliguri, West Bengal. ISO & BIS certified, 300+ dealers.",
+    description: DESCRIPTION,
     images: ["/images/logo/sbm-gold-logo.png"],
   },
   icons: {
     icon: [
       { url: "/favicon.ico?v=2", sizes: "any" },
       { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-48x48.png?v=2", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-96x96.png?v=2", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png?v=2", type: "image/png", sizes: "192x192" },
       { url: "/favicon-32x32.png?v=2", type: "image/png", sizes: "32x32" },
       { url: "/favicon-16x16.png?v=2", type: "image/png", sizes: "16x16" },
     ],
@@ -67,27 +104,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
-        <meta charSet="UTF-8" />
-        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes"
-        />
-        <meta name="format-detection" content="telephone=no" />
-        <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
-        <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-        <link rel="shortcut icon" href="/favicon.ico?v=2" />
         <link
           rel="stylesheet"
           href="/theme/css/style.css"
         />
       </head>
       <body className={`home ${plusJakartaSans.className}`} id="top">
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {/* SVG definitions for icons */}
         <svg
           aria-hidden="true"
@@ -128,6 +153,14 @@ export default function RootLayout({
               <path d="M251.9,45.4c67.3,0,75.2,0.3,101.8,1.5c24.6,1.1,37.9,5.2,46.8,8.7c11.8,4.6,20.2,10,29,18.8 c8.8,8.8,14.3,17.2,18.8,29c3.4,8.9,7.6,22.2,8.7,46.8c1.2,26.6,1.5,34.5,1.5,101.8s-0.3,75.2-1.5,101.8 c-1.1,24.6-5.2,37.9-8.7,46.8c-4.6,11.8-10,20.2-18.8,29c-8.8,8.8-17.2,14.3-29,18.8c-8.9,3.4-22.2,7.6-46.8,8.7 c-26.6,1.2-34.5,1.5-101.8,1.5s-75.2-0.3-101.8-1.5c-24.6-1.1-37.9-5.2-46.8-8.7c-11.8-4.6-20.2-10-29-18.8 c-8.8-8.8-14.3-17.2-18.8-29c-3.4-8.9-7.6-22.2-8.7-46.8c-1.2-26.6-1.5-34.5-1.5-101.8s0.3-75.2,1.5-101.8 c1.1-24.6,5.2-37.9,8.7-46.8c4.6-11.8,10-20.2,18.8-29c8.8-8.8,17.2-14.3,29-18.8c8.9-3.4,22.2-7.6,46.8-8.7 C176.7,45.6,184.7,45.4,251.9,45.4 M251.9,0c-68.4,0-77,0.3-103.9,1.5C121.2,2.7,102.9,7,86.9,13.2c-16.6,6.4-30.6,15.1-44.6,29.1 c-14,14-22.6,28.1-29.1,44.6c-6.2,16-10.5,34.3-11.7,61.2C0.3,174.9,0,183.5,0,251.9c0,68.4,0.3,77,1.5,103.9 c1.2,26.8,5.5,45.1,11.7,61.2c6.4,16.6,15.1,30.6,29.1,44.6c14,14,28.1,22.6,44.6,29.1c16,6.2,34.3,10.5,61.2,11.7 c26.9,1.2,35.4,1.5,103.9,1.5s77-0.3,103.9-1.5c26.8-1.2,45.1-5.5,61.2-11.7c16.6-6.4,30.6-15.1,44.6-29.1 c14-14,22.6-28.1,29.1-44.6c6.2-16,10.5-34.3,11.7-61.2c1.2-26.9,1.5-35.4,1.5-103.9s-0.3-77-1.5-103.9 c-1.2-26.8-5.5-45.1-11.7-61.2c-6.4-16.6-15.1-30.6-29.1-44.6c-14-14-28.1-22.6-44.6-29.1c-16-6.2-34.3-10.5-61.2-11.7 C328.9,0.3,320.3,0,251.9,0L251.9,0z" />
               <path d="M251.9,122.6c-71.4,0-129.4,57.9-129.4,129.4s57.9,129.4,129.4,129.4s129.4-57.9,129.4-129.4 S323.4,122.6,251.9,122.6z M251.9,335.9c-46.4,0-84-37.6-84-84c0-46.4,37.6-84,84-84s84,37.6,84,84 C335.9,298.3,298.3,335.9,251.9,335.9z" />
               <circle cx="386.4" cy="117.4" r="30.2" />
+            </symbol>
+            <symbol id="icon-linkedin" viewBox="0 0 24 24">
+              <title>linkedin</title>
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+            </symbol>
+            <symbol id="icon-youtube" viewBox="0 0 24 24">
+              <title>youtube</title>
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" />
             </symbol>
           </defs>
         </svg>

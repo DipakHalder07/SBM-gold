@@ -1,4 +1,6 @@
 import Breadcrumb, { type Crumb } from "../Breadcrumb";
+import JsonLd from "../JsonLd";
+import { breadcrumbSchema } from "@/lib/seo";
 
 /** Inner page banner: diagonal red panel over a red-tinted photo, with an outlined title. */
 export default function PageIntro({
@@ -18,11 +20,10 @@ export default function PageIntro({
 }) {
   return (
     <>
-      <header className="ip-hero">
+      <header className="ip-hero scroll_active">
         <div className="ip-hero--photo">
           <img src={image} alt="" width="1600" height="600" fetchPriority="high" />
         </div>
-        <div className="ip-hero--panel"></div>
         {/* A text stroke would also trace the overlapping shapes inside the font's letters */}
         <svg className="ip-hero--filter" aria-hidden="true" width="0" height="0">
           <filter id="ip-outline">
@@ -36,6 +37,7 @@ export default function PageIntro({
           </p>
           <h1>{title}</h1>
           <Breadcrumb items={crumbs} />
+          <JsonLd data={breadcrumbSchema(crumbs)} />
         </div>
       </header>
 

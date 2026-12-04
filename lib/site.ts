@@ -10,7 +10,10 @@ export const CONTACT = {
   tollFreeHref: "tel:18008893850",
   email: "sbmpipeindustries@gmail.com",
   instagramHandle: "@sbmgold_",
-  instagram: "https://www.instagram.com/sbmgold_/",
+  instagram: "https://www.instagram.com/sbmgold_",
+  facebook: "https://www.facebook.com/share/1CuHz4UJRk/",
+  linkedin: "https://www.linkedin.com/company/sbm-gold/",
+  youtube: "https://youtube.com/@sbmgoldindia",
 };
 
 export type NavLink = { label: string; href: string };
@@ -23,42 +26,12 @@ const productLinks: NavLink[] = products.map((p) => ({
 
 const PARTNER_INQUIRY = "/partner#inquiry";
 
+// Only the main pages. Products keeps its dropdown so each product is one click away;
+// Milestones and Company live on the About page, and Contact is the button beside the menu.
 export const HEADER_NAV: NavGroup[] = [
-  {
-    key: "about",
-    label: "About Us",
-    href: "/about",
-    children: [
-      { label: "Our Strengths", href: "/about#feature" },
-      { label: "Colour Shades", href: "/about#quality" },
-      { label: "Certifications", href: "/about#quality" },
-      { label: "Warranty", href: "/about#quality" },
-    ],
-  },
+  { key: "about", label: "About Us", href: "/about" },
   { key: "products", label: "Products", href: "/products", children: productLinks },
-  { key: "milestones", label: "Milestones", href: "/about#news" },
-  { key: "blog", label: "Blog", href: "/blog" },
-  {
-    key: "company",
-    label: "Company",
-    href: "/about#overview",
-    children: [
-      { label: "Overview", href: "/about#overview" },
-      { label: "CEO Message", href: "/about#company" },
-      { label: "Our Team", href: "/about#company" },
-    ],
-  },
-  {
-    key: "partner",
-    label: "Partner",
-    href: "/partner",
-    children: [
-      { label: "Become a Partner", href: "/partner" },
-      { label: "Partner with SBM GOLD", href: "/partner#why" },
-      { label: "Distributor Network", href: "/partner#types" },
-      { label: "Partner Inquiry", href: PARTNER_INQUIRY },
-    ],
-  },
+  { key: "partner", label: "Partner", href: "/partner" },
 ];
 
 export const FOOTER_NAV: NavGroup[] = [
@@ -71,7 +44,7 @@ export const FOOTER_NAV: NavGroup[] = [
       { label: "Colour Shades", href: "/about#quality" },
       { label: "Certifications", href: "/about#quality" },
       { label: "Warranty", href: "/about#quality" },
-      { label: "Milestones", href: "/about#news" },
+      { label: "Company Overview", href: "/about#overview" },
     ],
   },
   { key: "products", label: "Products", href: "/products", children: productLinks },
@@ -101,15 +74,29 @@ export const FOOTER_NAV: NavGroup[] = [
 ];
 
 /** Page metadata with the canonical URL and share card pointing at the page itself. */
-export function pageMetadata(title: string, description: string, path: string, image?: string): Metadata {
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  image?: string,
+  options: { type?: "website" | "article"; imageAlt?: string } = {},
+): Metadata {
   const fullTitle = `${title} | SBM GOLD`;
   const url = `${SITE_URL}${path}`;
-  const images = [image ?? "/images/logo/sbm-gold-logo.png"];
+  const images = [{ url: image ?? "/images/logo/sbm-gold-logo.png", alt: options.imageAlt ?? fullTitle }];
   return {
     title: fullTitle,
     description,
     alternates: { canonical: url },
-    openGraph: { title: fullTitle, description, url, siteName: "SBM GOLD", images, locale: "en_IN", type: "website" },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url,
+      siteName: "SBM GOLD",
+      images,
+      locale: "en_IN",
+      type: options.type ?? "website",
+    },
     twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }

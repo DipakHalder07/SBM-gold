@@ -5,17 +5,20 @@ const STATS = [
   { value: "300+", label: "Dealers in our network" },
 ];
 
+/** Maroon band of key numbers, in the style of the home page's About section. */
 export default function Stats() {
   return (
-    <div className="ip-wrap">
-      <ul className="ip-stats">
-        {STATS.map((stat) => (
-          <li key={stat.label}>
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className="ip-statband bg-primary-dark clr-wht scroll_active">
+      <div className="ip-wrap">
+        <ul className="ip-stats">
+          {STATS.map((stat) => (
+            <li key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

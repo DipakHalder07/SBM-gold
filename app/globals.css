@@ -5,7 +5,7 @@
   --font-primary-db: "Plus Jakarta Sans", sans-serif;
   --font-primary-b: "Plus Jakarta Sans", sans-serif;
   --font-secondary: "Plus Jakarta Sans", sans-serif;
-  --font-jp: "Plus Jakarta Sans", sans-serif;
+  --font-main: "Plus Jakarta Sans", sans-serif;
   --font-en: "Plus Jakarta Sans", sans-serif;
 }
 
@@ -264,7 +264,7 @@ body footer .footer--tel {
 }
 
 /* ==========================================================================
-   CONTAINER SYSTEM (Pixel-Perfect match to e-ymd.com)
+   CONTAINER SYSTEM
    ========================================================================== */
 .inner {
   width: 100%;
@@ -343,13 +343,14 @@ body footer .footer--tel {
 }
 
 .home .header:not(.header-sm):not(.active) .gnav--menu > li > .gnav--link {
-  color: #ffffff !important;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  color: #951F17 !important;
+  text-shadow: none !important;
+  font-weight: 600;
 }
 
 .home .header:not(.header-sm):not(.active) .gnav--menu > li:hover > .gnav--link {
-  color: #ffffff !important;
-  opacity: 0.85;
+  color: #E62320 !important;
+  opacity: 1;
 }
 
 /* Non-sticky Initial State: CONTACT button is White with Dark Red text and icon */
@@ -357,7 +358,8 @@ body footer .footer--tel {
 .header:not(.header-sm):not(.active) .gnav--contact a {
   background-color: #ffffff !important;
   color: #951F17 !important;
-  box-shadow: none !important;
+  border: 1.5px solid rgba(149, 31, 23, 0.25) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
 }
 
 .home .header:not(.header-sm):not(.active) .gnav--contact a svg,
@@ -367,13 +369,13 @@ body footer .footer--tel {
 
 .home .header:not(.header-sm):not(.active) .gnav--contact a:hover,
 .header:not(.header-sm):not(.active) .gnav--contact a:hover {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  color: #951F17 !important;
+  background-color: #951F17 !important;
+  color: #ffffff !important;
 }
 
 .home .header:not(.header-sm):not(.active) .gnav--contact a:hover svg,
 .header:not(.header-sm):not(.active) .gnav--contact a:hover svg {
-  fill: #951F17 !important;
+  fill: #ffffff !important;
 }
 
 /* 2. Scrolled Sticky State with White Background (After scrolling past 50px) */
@@ -388,17 +390,15 @@ body footer .footer--tel {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
 }
 
-.home .header.header-sm .gnav--menu > li > .gnav--link {
+.home .header.header-sm .gnav--menu > li > .gnav--link,
+.header.header-sm .gnav--menu > li > .gnav--link {
   color: #951F17 !important;
   text-shadow: none !important;
 }
 
-.home .header.header-sm .gnav--menu > li:hover > .gnav--link {
-  color: #951F17 !important;
-}
-
-.home .header.header-sm .gnav--menu > li:hover > .gnav--link[href*="recruit"] {
-  color: #e62320 !important;
+.home .header.header-sm .gnav--menu > li:hover > .gnav--link,
+.header.header-sm .gnav--menu > li:hover > .gnav--link {
+  color: #E62320 !important;
 }
 
 /* Sticky Scrolled State: CONTACT button is Dark Red with White text and icon */
@@ -425,7 +425,7 @@ body footer .footer--tel {
   fill: #ffffff !important;
 }
 
-/* 4. Hidden header */
+/* 4. Complete Hide during GSAP Zoom Section (.home_emblem) */
 .home .header.hide,
 .home .header.header-sm.hide,
 .header.hide {
@@ -594,7 +594,7 @@ body .hero--cont .txt {
 }
 
 .gnav--link {
-  font-family: var(--font-jp);
+  font-family: var(--font-main);
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -638,7 +638,7 @@ body .hero--cont .txt {
   }
 }
 
-/* --- Submenu Dropdown Card on Desktop (Pixel-Perfect to e-ymd.com) --- */
+/* --- Submenu Dropdown Card on Desktop --- */
 .head_sub_nav--wrap {
   display: block;
   width: -moz-max-content;
@@ -659,7 +659,7 @@ body .hero--cont .txt {
 }
 
 @media print, screen and (min-width: 67.5625em) {
-  /* Polygon arrow pointer (exact SVG from e-ymd.com) */
+  /* Polygon arrow pointer */
   .head_sub_nav--wrap::before {
     content: "";
     width: 1.375rem;
@@ -713,7 +713,7 @@ body .hero--cont .txt {
   display: block !important;
   height: auto !important;
   padding: 0.5rem 2.5rem !important;
-  font-family: var(--font-jp) !important;
+  font-family: var(--font-main) !important;
   font-size: 1.125rem !important;
   line-height: 1.5 !important;
   text-align: left !important;
@@ -870,25 +870,27 @@ body .hero--cont .txt {
     right: 1.5rem !important;
     width: 3.4285714286rem !important;
     height: 3.4285714286rem !important;
-    border: 1.5px solid #D5D7DC !important;
+    border: 1.5px solid rgba(149, 31, 23, 0.25) !important;
     border-radius: 50% !important;
     cursor: pointer !important;
     z-index: 10001 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: transparent !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
 
   .gnav_btn:hover {
-    border-color: #9599a3 !important;
+    border-color: #951F17 !important;
   }
 
   .gnav_btn.active,
   .header.active .gnav_btn {
     border: 2px solid #ffffff !important;
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: none !important;
   }
 
   .gnav_btn--lines {
@@ -902,7 +904,7 @@ body .hero--cont .txt {
     left: 0 !important;
     width: 100% !important;
     height: 2px !important;
-    background-color: #9599A3 !important;
+    background-color: #951F17 !important;
     transition: all 0.4s ease-out !important;
   }
 
@@ -1212,11 +1214,11 @@ body .hero--cont .txt {
   }
 }
 
-/* Animations Triggered by Scroll */
+/* Animations Triggered by Scroll - Snappy and responsive */
 .anime-fade-scale {
   opacity: 0;
-  transform: scale(0.85);
-  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.92);
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .active.anime-fade-scale,
@@ -1227,44 +1229,44 @@ body .hero--cont .txt {
 
 .anime-diag-rgt {
   opacity: 0 !important;
-  transform: translate(60px, -60px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translate(25px, -25px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-diag-rgt2 {
   opacity: 0 !important;
-  transform: translate(100px, -100px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translate(40px, -40px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-diag-lft {
   opacity: 0 !important;
-  transform: translate(-60px, -60px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translate(-25px, -25px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-diag-lft2 {
   opacity: 0 !important;
-  transform: translate(-100px, -100px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translate(-40px, -40px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-fade-lft {
   opacity: 0 !important;
-  transform: translateX(-60px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translateX(-24px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-fade-rgt {
   opacity: 0 !important;
-  transform: translateX(60px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translateX(24px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .anime-fade-up {
   opacity: 0 !important;
-  transform: translateY(40px) !important;
-  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translateY(20px) !important;
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .active.anime-diag-rgt,
@@ -1286,19 +1288,19 @@ body .hero--cont .txt {
 }
 
 .delay1 {
-  transition-delay: 0.25s !important;
+  transition-delay: 0.08s !important;
 }
 
 .delay2 {
-  transition-delay: 0.5s !important;
+  transition-delay: 0.16s !important;
 }
 
 .delay3 {
-  transition-delay: 0.75s !important;
+  transition-delay: 0.24s !important;
 }
 
 /* ==========================================================================
-   FOOTER CTA SECTION (Pixel-Perfect to e-ymd.com)
+   FOOTER CTA SECTION
    ========================================================================== */
 .foot_cta {
   background-color: #F1F1F3;
@@ -1323,7 +1325,7 @@ body .hero--cont .txt {
   font-size: 3.5rem;
   color: #111111;
   line-height: 1.3;
-  font-family: var(--font-jp);
+  font-family: var(--font-main);
   font-weight: 700;
   letter-spacing: 0.05em;
   margin-bottom: 0.25rem;
@@ -1478,7 +1480,7 @@ body .hero--cont .txt {
 }
 
 /* ==========================================================================
-   FOOTER (Pixel-Perfect to e-ymd.com)
+   FOOTER
    ========================================================================== */
 .footer {
   position: relative;
@@ -1657,7 +1659,7 @@ body .footer::before {
   min-width: 140px;
 }
 
-/* tighter columns so the menu starts on the red curve, as on e-ymd.com */
+/* tighter columns so the menu starts on the red curve */
 @media screen and (min-width: 768px) {
   .footer .fnav--menu {
     gap: 0.75rem;
@@ -1669,7 +1671,7 @@ body .footer::before {
 /* Column Header with Polygon Slash Accent */
 .fnav--menu .menu-item-has-children > a {
   display: block;
-  font-family: var(--font-jp);
+  font-family: var(--font-main);
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1984,14 +1986,46 @@ body .footer::before {
   }
 }
 
-/* Section fade-outs: CSS gradients in brand colours instead of the
-   e-ymd PNGs (company-bg01.png was navy, recruit-bg01.png the old red) */
-body .home_company::after {
-  background-image: linear-gradient(to bottom, #951F17, #FFFFFF);
+body .home_recruit {
+  padding-top: 8.5rem;
+  padding-bottom: 6.25rem;
+}
+
+body .home_recruit > .inner {
+  position: relative;
+  z-index: 2;
+}
+
+body .home_recruit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8rem;
+  background-image: linear-gradient(to top, rgba(240, 73, 52, 0), #f8f9fa);
+  pointer-events: none;
+  z-index: 1;
 }
 
 body .home_recruit::after {
-  background-image: linear-gradient(to bottom, #F04934, #F1F1F3);
+  height: 8rem;
+  background-image: linear-gradient(to bottom, rgba(240, 73, 52, 0), #F1F1F3);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media screen and (max-width: 47.9375em) {
+  body .home_recruit {
+    padding-top: 5rem;
+    padding-bottom: 3.5rem;
+  }
+  body .home_recruit::before {
+    height: 4rem;
+  }
+  body .home_recruit::after {
+    height: 4rem;
+  }
 }
 
 /* hero still photo replaces the old video on desktop; mobile plays optimized vertical video */
@@ -2063,10 +2097,6 @@ body .home_recruit::after {
   html body .home_about .cont--wrap .ttl {
     font-size: 14px;
   }
-  /* Keep these narrow card titles clear of their arrow button */
-  body .home_company .cont--row.row-1 .ttl {
-    padding-right: 48px;
-  }
   /* The open menu keeps comfortable tap sizes whatever the rem is */
   body .gnav {
     top: 60px !important;
@@ -2123,7 +2153,7 @@ body .home_recruit::after {
   body .home_feature .ttlarea .ttl {
     text-align: left;
   }
-  body .home_feature .ttlarea .ttl .jp {
+  body .home_feature .ttlarea .ttl .ttl-txt {
     font-size: min(6.2vw, 30px);
   }
 }
@@ -2134,17 +2164,13 @@ body .home_recruit::after {
 }
 
 /* the brochure photos are bright, so card text needs a dark wash behind it */
-body .home_quality .cont--wrap .cont--bg::after,
-body .home_company .cont--wrap .cont--bg::after {
+body .home_quality .cont--wrap .cont--bg::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background: linear-gradient(to top, rgba(40, 10, 8, 0.72) 0%, rgba(40, 10, 8, 0.35) 55%, rgba(40, 10, 8, 0.15) 100%);
-}
-body .home_company .cont--wrap.cont-04 .cont--bg::after {
-  background: linear-gradient(to right, rgba(40, 10, 8, 0.78) 0%, rgba(40, 10, 8, 0.45) 60%, rgba(40, 10, 8, 0.2) 100%);
 }
 body .home_quality .cont--wrap.cont-01 .cont--bg::after {
   background: linear-gradient(to top, rgba(20, 5, 4, 0.92) 0%, rgba(20, 5, 4, 0.65) 22%, rgba(20, 5, 4, 0.1) 36%, transparent 48%);
@@ -2189,8 +2215,6 @@ body .home_quality .cont--wrap .txt {
 /* --- Remove Hover Blur Effect Across All Cards --- */
 body .home_quality .cont--wrap .cont--bg::before,
 body .home_quality .cont--wrap:hover .cont--bg::before,
-body .home_company .cont--wrap .cont--bg::before,
-body .home_company .cont--wrap:hover .cont--bg::before,
 .cont--wrap .cont--bg::before,
 .cont--wrap:hover .cont--bg::before {
   display: none !important;
@@ -2209,7 +2233,6 @@ body .home_company .cont--wrap:hover .cont--bg::before,
 /* Paragraphs */
 body .home_products .cont--wrap .txtarea .txt,
 body .home_quality .cont--wrap .txt,
-body .home_company .cont--wrap.cont-04 .txt,
 body .foot_cta--ttl .txt,
 body .foot_cta--copy,
 body .foot_cta--copy .foot_cta_line {
@@ -2238,7 +2261,6 @@ body .fnav--menu .menu-item-has-children > a {
 /* Labels, dates and footer text: never below 14px */
 body .home_feature .cont--wrap .num-decoration .txt,
 body .home_about .cont--wrap .sub-ttl,
-body .home_company .cont--wrap .sub-ttl,
 body .post--date,
 body .cat_list .tag,
 body .foot_cta--contact .cta_tel .hours,
@@ -2259,20 +2281,79 @@ body .home_about .cont--wrap .ttl {
   letter-spacing: 0;
 }
 
+/* About section circular badges icon & typography */
+body .home_about .cont--wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 1.5rem !important;
+}
+
+body .home_about .cont--wrap .icon {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 auto 0.85rem auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2 !important;
+}
+
+body .home_about .cont--wrap .icon img {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+  filter: none !important;
+}
+
 body .home_about .cont--wrap .sub-ttl {
-  letter-spacing: 0.04em;
+  color: #1a1a1a !important;
+  font-size: clamp(14px, 1.3rem, 17px) !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  max-width: 90% !important;
+  margin: 0 auto !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+@media screen and (max-width: 47.9375em) {
+  body .home_about .cont--wrap {
+    padding: 0.75rem !important;
+  }
+  body .home_about .cont--wrap .icon {
+    margin: 0 auto 0.4rem auto !important;
+  }
+  body .home_about .cont--wrap .icon img {
+    width: 28px !important;
+    height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+  }
+  body .home_about .cont--wrap .sub-ttl {
+    font-size: clamp(10px, 2.7vw, 12px) !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.01em !important;
+  }
 }
 
 /* Hero copy needs the width for its three lines when rem shrinks on small laptops */
 body .hero--cont .txt {
   max-width: max(36rem, 430px);
-}
-
-/* Keep this card's copy clear of its arrow button */
-@media screen and (min-width: 48em) {
-  body .home_company .cont--wrap.cont-04 .txt {
-    padding-right: 6rem;
-  }
 }
 
 /* Footer: keep the link columns on one row */
@@ -2332,21 +2413,6 @@ body .home_quality .contarea {
   body .home_feature .cont--wrap {
     height: auto;
     min-height: 37.5rem;
-  }
-}
-
-@media screen and (max-width: 47.9375em) {
-  body .home_company .cont--row {
-    height: auto;
-    min-height: 320px;
-  }
-
-  body .home_company .cont--row.row-1 .cont--wrap {
-    min-height: 320px;
-  }
-
-  body .home_company .cont--wrap.cont-04 {
-    min-height: 320px;
   }
 }
 
@@ -2426,20 +2492,49 @@ body .home_news .cat_list .tag {
 }
 
 /* ==========================================================================
-   PRODUCTS SECTION: red shape moved 10% right so the heading stays on white.
-   The drawing's diagonal runs further down to reach the page edge, so these
-   layers are taller than the theme's 62.5vw (1489 / 1920 of the width).
+   GLOBAL: REMOVE ALL DECORATIVE BACKGROUND ELEMENT IMAGES & SHAPES
    ========================================================================== */
-@media screen and (min-width: 48em) {
-  body .home_products::before {
-    height: 77.55vw;
-    background-image: url("/theme/images/common/section-bg-products.svg");
-    background-size: 100% 100%;
-  }
+.deco,
+.bg-deco,
+body .deco,
+body .bg-deco,
+.ip .deco,
+.ip .bg-deco {
+  display: none !important;
+}
 
-  body .home_products::after {
-    height: 77.55vw;
-  }
+/* Remove diagonal background shapes & SVG divider elements from all sections */
+.home_products::before,
+.home_products::after,
+.home_feature::before,
+.home_feature::after,
+.home_quality::before,
+.home_quality::after,
+.home_about::before,
+.home_about::after,
+.hero--cont::before,
+.hero--cont::after,
+.hero--movie::before,
+.hero--movie::after,
+.home_mission::before,
+.home_mission::after,
+.pe::before,
+.pe::after,
+#pipe-earth::before,
+#pipe-earth::after {
+  display: none !important;
+  background-image: none !important;
+  content: none !important;
+}
+
+/* Clean background for products section without diagonal cut */
+body.home .home_products {
+  background-color: #f8f9fa !important;
+}
+
+body.home .home_products .ttlarea .ttl,
+body.home .home_products .ttlarea .ttl .ttl-txt {
+  color: #212121 !important;
 }
 
 /* ==========================================================================
@@ -2470,99 +2565,31 @@ body .home_news .cat_list .tag {
 
 /* ==========================================================================
    HDPE PIPE AROUND THE EARTH (.pe) - components/sections/PipeEarth.tsx
-   Same look as the Strengths cards: grey section, white rounded card,
-   maroon numbers, diagonal slashes.
+   Uses the OUR MISSION design (.home_mission: frosted white over the hero,
+   red sub-title, big centred heading, slashes, maroon corner, photo strip)
+   with the rotating globe in the middle.
    ========================================================================== */
 body .pe {
   --pe-maroon: #951F17;
   --pe-red: #E62320;
-  --pe-text: #111111;
-  --pe-muted: #7A7A81;
-  --pe-line: rgba(17, 17, 17, 0.1);
-  /* starts white so it continues the Company section's fade, then turns site grey */
-  background: linear-gradient(180deg, #FFFFFF 0, #F1F1F3 360px);
-  overflow: hidden;
-  isolation: isolate;
 }
 body .pe .inner { position: relative; z-index: 2; }
-body .pe .ttlarea { margin-bottom: 60px; }
-body .pe .deco { position: absolute; z-index: 1; pointer-events: none; }
-body .pe .pe-deco-1 { left: -4.5rem; top: 2rem; }
-body .pe .pe-deco-2 { left: 7rem; bottom: 3rem; }
-body .pe .pe-deco-3 { right: -3.5rem; bottom: -4rem; }
 
-body .pe .pe-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  background: #ffffff;
-  border-radius: 10.5px;
-  box-shadow: 0 0 20px rgba(24, 46, 102, 0.15);
-  overflow: hidden;
-}
-body .pe .pe-copy { padding: 52px 56px 48px 60px; }
-
-/* "HDPE / 76%" badge, same idea as the FEATURE 01 badge */
-body .pe .pe-title {
-  display: flex; align-items: center; gap: 22px;
-  margin: 0 0 22px;
-  font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em;
+/* the % counts up, so keep its width steady while it changes */
+body .pe .pe-pct {
+  display: inline-block;
+  min-width: 2.75em;
+  text-align: right;
   color: var(--pe-maroon);
-}
-body .pe .pe-numdeco {
-  display: flex; flex-direction: column; align-items: center; flex: none;
-  padding-right: 22px; border-right: 1px solid var(--pe-line);
-}
-body .pe .pe-numdeco-txt { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.6; }
-body .pe .pe-numdeco-num {
-  font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-body .pe .pe-lede { margin: 0 0 28px; font-size: 16px; line-height: 28px; color: var(--pe-text); }
-body .pe .pe-lede strong { font-weight: 700; color: var(--pe-maroon); font-variant-numeric: tabular-nums; }
-
-/* progress bar drawn as an HDPE pipe */
-body .pe .pe-bar { margin: 0 0 28px; }
-body .pe .pe-bar-track {
-  position: relative; height: 12px; border-radius: 99px;
-  background: #F1F1F3; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-body .pe .pe-bar-fill {
-  position: absolute; inset: 0 auto 0 0; width: 76%; border-radius: 99px;
-  background:
-    linear-gradient(180deg, transparent 58%, #1e8bff 58%, #1e8bff 74%, transparent 74%),
-    linear-gradient(180deg, #7d8994 0%, #2a3038 22%, #12161b 55%, #000 100%);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-}
-body .pe .pe-bar-labels {
-  display: flex; justify-content: space-between; margin-top: 10px;
-  font-size: 14px; font-weight: 600; color: var(--pe-muted); font-variant-numeric: tabular-nums;
-}
-
-body .pe .pe-stats {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--pe-line);
-}
-body .pe .pe-stats li { padding: 18px 16px 0 0; margin: 0; }
-body .pe .pe-stats li + li { padding-left: 16px; border-left: 1px solid var(--pe-line); }
-body .pe .pe-stats b {
-  display: block; font-size: 24px; line-height: 1.2; font-weight: 800;
-  color: var(--pe-text); font-variant-numeric: tabular-nums;
-}
-body .pe .pe-stats li:first-child b { color: var(--pe-maroon); }
-body .pe .pe-stats span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--pe-muted); }
-body .pe .pe-note { margin: 22px 0 0; font-size: 12px; line-height: 1.5; color: var(--pe-muted); }
-
-/* globe side: soft grey panel like the photo half of the Strengths cards */
 body .pe .pe-globe-area {
-  align-self: stretch;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 28px 28px 24px;
-  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #F6F6F8 55%, #EDEDF0 100%);
+  display: flex;
+  justify-content: center;
+  margin: 2.5rem auto 1.5rem;
 }
-body .pe .pe-globe { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1; }
+body .pe .pe-globe { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; }
 body .pe .pe-canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
 body .pe .pe-globe.is-ready .pe-canvas { opacity: 1; }
 body .pe .pe-head {
@@ -2575,44 +2602,457 @@ body .pe .pe-head {
   font-variant-numeric: tabular-nums; color: var(--pe-maroon);
   opacity: 0; transition: opacity 0.35s ease;
 }
+
+body .pe .txt strong { font-weight: 700; color: var(--pe-maroon); font-variant-numeric: tabular-nums; }
+
+body .pe .pe-sub { max-width: 640px; margin: 1rem auto 0; font-size: 16px; line-height: 1.7; }
+body .pe .pe-facts {
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  list-style: none; margin: 1.75rem auto 0; padding: 0;
+}
+body .pe .pe-facts li { text-align: center; max-width: 190px; }
+body .pe .pe-facts strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--pe-maroon); }
+body .pe .pe-facts span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+
 body .pe .pe-replay {
-  margin-top: 6px; padding: 9px 20px; border-radius: 99px; cursor: pointer;
+  display: block;
+  margin: 1.75rem auto 0;
+  padding: 9px 20px; border-radius: 99px; cursor: pointer;
   font: inherit; font-size: 14px; font-weight: 700; color: var(--pe-maroon);
-  background: #fff; border: 1px solid rgba(149, 31, 23, 0.35);
+  background: transparent; border: 1px solid rgba(149, 31, 23, 0.35);
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 body .pe .pe-replay:hover { background: var(--pe-maroon); border-color: var(--pe-maroon); color: #fff; }
 body .pe .pe-replay:focus-visible { outline: 2px solid var(--pe-red); outline-offset: 3px; }
 
-@media screen and (max-width: 1080px) {
-  body .pe .pe-copy { padding: 40px 36px 36px; }
-  body .pe .pe-title { font-size: 26px; gap: 18px; }
-  body .pe .pe-numdeco { padding-right: 18px; }
-  body .pe .pe-numdeco-num { font-size: 46px; }
-  /* narrower card: stats become rows so the labels never break mid-word */
-  body .pe .pe-stats { grid-template-columns: minmax(0, 1fr); }
-  body .pe .pe-stats li { padding: 14px 0; border-top: 1px solid var(--pe-line); display: flex; align-items: baseline; gap: 12px; }
-  body .pe .pe-stats li:first-child { border-top: 0; }
-  body .pe .pe-stats li + li { padding-left: 0; border-left: 0; }
-  body .pe .pe-stats b { font-size: 20px; flex: none; min-width: 6.2em; }
-  body .pe .pe-stats span { margin-top: 0; font-size: 13px; }
+@media screen and (max-width: 767px) {
+  body .pe .pe-globe-area { margin: 1.5rem auto 1rem; }
+  body .pe .pe-globe { max-width: 340px; }
+  body .pe .pe-facts { gap: 1.25rem; }
+  body .pe .pe-facts li { flex: 1 1 40%; }
+  body .pe .pe-replay { margin-top: 1.25rem; font-size: 13px; padding: 8px 18px; }
 }
 
-/* phone/tablet: title and globe first, then the details */
-@media screen and (max-width: 767px) {
-  body .pe .ttlarea { margin-bottom: 28px; }
-  body .pe .pe-card { grid-template-columns: minmax(0, 1fr); }
-  body .pe .pe-copy { display: contents; }
-  body .pe .pe-title {
-    order: 1; flex-direction: column; align-items: flex-start; gap: 8px;
-    padding: 26px 20px 0; margin: 0 0 4px; font-size: 22px;
-  }
-  /* badge sits on its own line above the headline: "HDPE 76%" */
-  body .pe .pe-numdeco { flex-direction: row; align-items: baseline; gap: 10px; padding-right: 0; border-right: 0; }
-  body .pe .pe-numdeco-txt { font-size: 12px; }
-  body .pe .pe-numdeco-num { font-size: 44px; min-width: 0; text-align: left; }
-  body .pe .pe-globe-area { order: 2; background: none; padding: 4px 16px 8px; }
-  body .pe .pe-lede, body .pe .pe-bar, body .pe .pe-stats, body .pe .pe-note { order: 3; margin-left: 20px; margin-right: 20px; }
-  body .pe .pe-lede { margin-top: 12px; margin-bottom: 22px; font-size: 15px; line-height: 26px; }
-  body .pe .pe-note { margin-top: 6px; margin-bottom: 24px; }
+/* ==========================================================================
+   FOOTER MENU ACCORDION (components/FooterNav.tsx)
+   Phones: each link group is a row; tap the heading to open its links.
+   Desktop and tablet keep the open columns, so the toggle is hidden there.
+   ========================================================================== */
+.fnav--toggle,
+body .footer .fnav--menu .fnav--all {
+  display: none;
 }
+
+.fnav--toggle-txt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 47.9375em) {
+  body .footer .fnav {
+    width: 100%;
+  }
+
+  body .footer .fnav--menu {
+    display: block;
+    max-width: none;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  body .footer .fnav--menu > li {
+    position: relative;
+    min-width: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  /* heading row */
+  body .footer .fnav--menu .menu-item-has-children > a {
+    padding: 18px 48px 18px 26px;
+    font-size: 16px;
+  }
+
+  /* the whole heading row is the toggle */
+  .fnav--toggle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: block;
+    height: 58px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .fnav--toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+  }
+
+  /* plus that turns into a minus when open */
+  .fnav--icon {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+  }
+
+  .fnav--icon::before,
+  .fnav--icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 14px;
+    height: 2px;
+    background-color: #ffffff;
+  }
+
+  .fnav--icon::after {
+    transform: rotate(90deg);
+  }
+
+  .is-open .fnav--icon::after {
+    display: none;
+  }
+
+  /* links stay hidden until their group is opened */
+  body .footer .fnav--menu .sub-menu {
+    display: none;
+    padding: 0 0 14px 26px;
+  }
+
+  body .footer .fnav--menu .is-open .sub-menu {
+    display: block;
+  }
+
+  body .footer .fnav--menu .sub-menu a {
+    padding: 10px 0;
+    font-size: 15px;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  body .footer .fnav--menu .fnav--all {
+    display: block;
+  }
+
+  body .footer .fnav--menu .fnav--all a {
+    font-weight: 700;
+    opacity: 1;
+  }
+}
+
+/* Small "Design by" line under the copyright (blog list only) */
+body .footer .footer--credit {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+body .footer .footer--credit a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media screen and (max-width: 47.9375em) {
+  body .footer .footer--credit {
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   FOOTER ON PHONES: solid maroon, logo and address, call / email buttons,
+   the link accordion, then one tidy centred row of small links.
+   ========================================================================== */
+.footer--tel .ft-row {
+  display: block;
+}
+
+@media screen and (max-width: 47.9375em) {
+  body .footer {
+    background-color: #951f17;
+    padding-bottom: 28px;
+  }
+
+  /* the orange triangle ran behind the text and the accordion lines */
+  body .footer::before {
+    display: none !important;
+  }
+
+  body .footer_top {
+    padding-top: 56px;
+    padding-bottom: 8px;
+    border-bottom: 0;
+  }
+
+  body .footer--info {
+    margin-bottom: 28px;
+  }
+
+  body .footer--logo img {
+    max-width: 120px;
+  }
+
+  body .footer--address p:first-child {
+    font-weight: 700;
+  }
+
+  body .footer .footer--address p + p {
+    margin-top: 4px;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  /* call and email become two full-width outline buttons */
+  body .footer--tel {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  body .footer--tel .ft-label {
+    display: none;
+  }
+
+  body .footer--tel a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  body .footer--tel a.ft-call {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #951f17;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  body .footer--tel a::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask: var(--ft-icon) center / contain no-repeat;
+    mask: var(--ft-icon) center / contain no-repeat;
+  }
+
+  body .footer--tel a.ft-call {
+    --ft-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+  }
+
+  body .footer--tel a.ft-mail {
+    --ft-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 7l9 6 9-6'/%3E%3C/svg%3E");
+  }
+
+  body .footer--tel a:hover {
+    opacity: 1;
+  }
+
+  /* Instagram as a round outline button */
+  body .footer .sns_area {
+    margin-top: 18px;
+  }
+
+  body .footer .sns_area a {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+  }
+
+  body .footer .sns_area svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* bottom: one centred row of small links, then the copyright */
+  body .footer_btm {
+    align-items: center;
+    padding-top: 22px;
+    text-align: center;
+  }
+
+  body .footer_btm--lft {
+    align-items: center;
+    width: 100%;
+  }
+
+  body .footer_btm--menu {
+    justify-content: center;
+    gap: 6px 20px;
+    max-width: none;
+    margin: 0 0 14px;
+  }
+
+  body .footer_btm--menu li {
+    width: auto;
+  }
+
+  body .footer_btm--menu a {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  body .footer .copyright {
+    justify-content: center;
+  }
+
+  body .footer .copyright,
+  body .footer .copyright small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ==========================================================================
+   USER CUSTOMIZATIONS: BG ELEMENT REMOVALS & HEADER TEXT COLOR
+   ========================================================================== */
+
+/* 1. Header menu text color: Dark & readable on all light backgrounds */
+@media print, screen and (min-width: 67.5625em) {
+  body .header .gnav--menu > li > .gnav--link,
+  body .home .header .gnav--menu > li > .gnav--link,
+  body .home .header:not(.header-sm):not(.active) .gnav--menu > li > .gnav--link,
+  body .header.header-sm .gnav--menu > li > .gnav--link {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+  }
+
+  body .header .gnav--menu > li > .gnav--link:hover,
+  body .home .header .gnav--menu > li > .gnav--link:hover,
+  body .home .header:not(.header-sm):not(.active) .gnav--menu > li > .gnav--link:hover,
+  body .header.header-sm .gnav--menu > li > .gnav--link:hover {
+    color: #951F17 !important;
+  }
+
+  body .header .gnav--contact a,
+  body .home .header .gnav--contact a {
+    background-color: #951F17 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #951F17 !important;
+    box-shadow: 0 4px 14px rgba(149, 31, 23, 0.2) !important;
+  }
+  body .header .gnav--contact a svg,
+  body .home .header .gnav--contact a svg {
+    fill: #ffffff !important;
+  }
+  body .header .gnav--contact a:hover,
+  body .home .header .gnav--contact a:hover {
+    background-color: #7a1712 !important;
+  }
+}
+
+/* 2. AROUND THE EARTH: Remove left and right background decorative elements */
+.home_mission::before,
+.home_mission::after,
+#pipe-earth::before,
+#pipe-earth::after {
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+
+/* 3. PRODUCTS SECTION: Remove red diagonal polygon & slash background element images */
+.home_products::before {
+  display: none !important;
+  content: none !important;
+  background-image: none !important;
+}
+.home_products::after {
+  background-image: none !important;
+  clip-path: none !important;
+}
+
+/* ==========================================================================
+   MOBILE CONTAINER & CARD SIDE SPACING (<= 47.9375em / 767px)
+   Consistent 16px horizontal outer margin across all mobile sections & cards.
+   ========================================================================== */
+@media screen and (max-width: 47.9375em) {
+  body .inner,
+  body .home_mission .inner {
+    width: calc(100% - 32px);
+    min-width: auto;
+  }
+
+  body .header > .inner {
+    width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  body .gnav_btn {
+    right: 16px !important;
+  }
+
+  body .hero--cont .cont--inner {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+  }
+
+  body .home_about .ttl-en,
+  body .home_products .ttl-en {
+    padding-left: 16px;
+  }
+
+  /* Products: remove the 85% inner cap that shrank cards to ~73% screen width */
+  body .home_products .contarea {
+    max-width: 100%;
+    width: 100%;
+    gap: 2.25rem;
+  }
+
+  body .home_products .cont--wrap {
+    padding: 1.125rem 0.75rem 1.75rem;
+  }
+
+  body .home_products .cont--wrap .txtarea {
+    padding: 0 0.5rem;
+  }
+
+  /* Blog card: trim inner side padding so content is not double-indented */
+  body .home_news--wrap {
+    padding: 2rem 1.25rem 5.5rem;
+  }
+
+  body .home_news--wrap .btn {
+    right: 1.25rem;
+  }
+
+  /* Match 3:2 product photo framing on Strengths mobile cards so tall bags/pipes aren't cropped */
+  body .home_feature .cont--wrap {
+    height: auto;
+    min-height: 41.4285714286rem;
+    padding-bottom: 2.5rem;
+  }
+
+  body .home_feature .cont--wrap .imgarea {
+    aspect-ratio: 3 / 2;
+  }
+}
+

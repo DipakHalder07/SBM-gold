@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { CONTACT, FOOTER_NAV } from "@/lib/site";
+import { CONTACT } from "@/lib/site";
+import FooterNav from "./FooterNav";
 
-export default function SiteFooter() {
+/** `credit` adds a small "Design by" line under the copyright (used on the blog list only). */
+export default function SiteFooter({ credit = false }: { credit?: boolean }) {
   return (
     <footer id="footer" className="footer">
       <div className="bg"></div>
@@ -25,10 +27,20 @@ export default function SiteFooter() {
                 <p>{CONTACT.company}</p>
                 <p>{CONTACT.address}</p>
               </address>
+              {/* desktop shows "LABEL: value" lines; phones turn each into a full-width tap button */}
               <p className="footer--tel">
-                TOLL FREE:<a href={CONTACT.tollFreeHref}>{CONTACT.tollFree}</a>
-                <br />
-                EMAIL:<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <span className="ft-row">
+                  <span className="ft-label">TOLL FREE: </span>
+                  <a className="ft-call" href={CONTACT.tollFreeHref}>
+                    {CONTACT.tollFree}
+                  </a>
+                </span>
+                <span className="ft-row">
+                  <span className="ft-label">EMAIL: </span>
+                  <a className="ft-mail" href={`mailto:${CONTACT.email}`}>
+                    {CONTACT.email}
+                  </a>
+                </span>
               </p>
               <aside className="sns_area">
                 <ul className="flex flex-a-ctr">
@@ -45,26 +57,50 @@ export default function SiteFooter() {
                       </svg>
                     </a>
                   </li>
+                  <li>
+                    <a
+                      className="facebook"
+                      href={CONTACT.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="SBM GOLD on Facebook"
+                    >
+                      <svg className="icon-facebook">
+                        <use xlinkHref="#icon-facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="linkedin"
+                      href={CONTACT.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="SBM GOLD on LinkedIn"
+                    >
+                      <svg className="icon-linkedin">
+                        <use xlinkHref="#icon-linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="youtube"
+                      href={CONTACT.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="SBM GOLD on YouTube"
+                    >
+                      <svg className="icon-youtube">
+                        <use xlinkHref="#icon-youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
                 </ul>
               </aside>
             </div>
 
-            <nav className="fnav">
-              <ul className="fnav--menu flex flex-c-wrap flex-sp-block">
-                {FOOTER_NAV.map((group) => (
-                  <li key={group.key} className="menu-item menu-item-has-children">
-                    <Link href={group.href}>{group.label}</Link>
-                    <ul className="sub-menu">
-                      {group.children?.map((child) => (
-                        <li key={child.label}>
-                          <Link href={child.href}>{child.label}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <FooterNav />
           </div>
         </div>
       </div>
@@ -74,7 +110,7 @@ export default function SiteFooter() {
           <div className="footer_btm--lft">
             <ul className="footer_btm--menu flex">
               <li>
-                <Link href="/about#news">Milestones</Link>
+                <Link href="/blog">Blog</Link>
               </li>
               <li>
                 <Link href="/privacy">Privacy Policy</Link>
@@ -86,6 +122,14 @@ export default function SiteFooter() {
             <div className="copyright flex flex-a-ctr flex-sp-block font-en">
               <small>&copy; SBM GOLD ALL RIGHTS RESERVED.</small>
             </div>
+            {credit && (
+              <p className="footer--credit">
+                Design by{" "}
+                <a href="https://digitalgrove.in/" target="_blank" rel="noopener noreferrer">
+                  digitalgrove.in
+                </a>
+              </p>
+            )}
           </div>
           <div className="footer_btm--rgt">
             <ul className="footer--cta flex flex-sp-block">

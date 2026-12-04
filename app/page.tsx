@@ -3,14 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import SiteLayout from "@/components/SiteLayout";
-import Mission from "@/components/sections/Mission";
 import AboutIntro from "@/components/sections/AboutIntro";
 import Strengths from "@/components/sections/Strengths";
 import Quality from "@/components/sections/Quality";
 import ProductsSection from "@/components/sections/ProductsSection";
-import Company from "@/components/sections/Company";
 import Partner from "@/components/sections/Partner";
-import Milestones from "@/components/sections/Milestones";
+import BlogSection from "@/components/sections/BlogSection";
 import PipeEarth from "@/components/sections/PipeEarth";
 import { scrollToHash } from "@/lib/smoothScroll";
 
@@ -74,72 +72,37 @@ export default function Home() {
           </div>
 
           <section className="hero--cont scroll_active">
-            <span className="deco deco-1 fill gray md reverse anime-diag-lft">
-              <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-                <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-              </svg>
-            </span>
-            <span className="deco deco-2 fill wht xs reverse anime-diag-lft">
-              <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-                <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-              </svg>
-            </span>
-            <span className="deco deco-3 stroke wht lg reverse anime-diag-lft delay1">
-              <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-                <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-              </svg>
-            </span>
-            <span className="deco deco-4 fill blue sm reverse anime-diag-lft delay1">
-              <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-                <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-              </svg>
-            </span>
-
             <div className="cont--inner">
-              <h2 className="ttl">
+              <h1 className="ttl">
                 <span className="ttl--row">
                   <span className="row-01 anime-fade-lft">
                     Engineered for
-                  </span>
-                  <span className="row-02 anime-fade-lft delay1">
+                  </span>{" "}
+                  <span className="row-02 anime-fade-lft">
                     Indian Homes<span className="ttl-dot">.</span>
                   </span>
                 </span>
-              </h2>
-              <p className="txt anime-fade-up delay2 sp-none">
+              </h1>
+              <p className="txt anime-fade-up delay1 sp-none">
                 Manufacturers of uPVC doors &amp; windows<br />
                 profiles, WPC door frames, water tanks<br className="sp-none" />
                 &amp; pipes, crafted with German technology.
               </p>
-              <div className="btn anime-fade-up delay3 sp-none">
+              <div className="btn anime-fade-up delay2 sp-none">
                 <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
                   <span>Explore Products</span>
                 </Link>
               </div>
             </div>
-
-
-
-            <span className="bg-deco pc-none">
-              <svg
-                className="bg-deco img-specif"
-                width="88"
-                height="134"
-                viewBox="0 0 88 134"
-                fill="none"
-              >
-                <path d="M88 0L0 133.583H88L88 0Z" fill="#F04934" />
-              </svg>
-            </span>
           </section>
 
           {/* SP Hero */}
           <div className="hero--cont-sp pc-none scroll_active">
             <div className="inner">
-              <p className="txt anime-fade-up delay2">
+              <p className="txt anime-fade-up delay1">
                 Manufacturers of uPVC doors &amp; windows profiles, WPC door frames, water tanks &amp; pipes, crafted with German technology.
               </p>
-              <div className="btn anime-fade-up delay3">
+              <div className="btn anime-fade-up delay2">
                 <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
                   <span>Explore Products</span>
                 </Link>
@@ -147,21 +110,17 @@ export default function Home() {
             </div>
           </div>
 
-          {/* MISSION SECTION */}
-          <Mission />
+          {/* HDPE PIPE AROUND THE EARTH */}
+          <PipeEarth />
         </div>
 
         <AboutIntro />
         <Strengths />
         <Quality />
         <ProductsSection />
-        <Company />
-
-        {/* HDPE PIPE AROUND THE EARTH */}
-        <PipeEarth />
 
         <Partner />
-        <Milestones />
+        <BlogSection />
 
     </SiteLayout>
   );

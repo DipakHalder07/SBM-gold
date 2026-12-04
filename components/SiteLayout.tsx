@@ -8,7 +8,6 @@ import "lenis/dist/lenis.css";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import FootCta from "./FootCta";
-import InnerFooter from "./inner/InnerFooter";
 import { setLenis } from "@/lib/smoothScroll";
 
 /**
@@ -18,9 +17,15 @@ import { setLenis } from "@/lib/smoothScroll";
 export default function SiteLayout({
   children,
   variant = "home",
+  footCta = true,
+  footerCredit = false,
 }: {
   children: React.ReactNode;
   variant?: "home" | "inner";
+  /** The CONTACT US band above the footer; the contact page turns it off. */
+  footCta?: boolean;
+  /** Small "Design by" line in the footer. */
+  footerCredit?: boolean;
 }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -41,33 +46,32 @@ export default function SiteLayout({
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
-    // Page heroes animate in on load, everything else as it scrolls into view
-    const isHero = (el: Element) => el.matches(".hero--cont, .hero--cont-sp");
+    // Page heroes animate in immediately on load, everything else as it scrolls into view
+    const isHero = (el: Element) => el.matches(".hero--cont, .hero--cont-sp, .ip-hero");
     const activeElements = gsap.utils.toArray<HTMLElement>(".scroll_active");
+    activeElements.filter(isHero).forEach((el) => el.classList.add("active"));
     const heroTimer = setTimeout(() => {
       activeElements.filter(isHero).forEach((el) => el.classList.add("active"));
-    }, 120);
+    }, 0);
     activeElements
       .filter((el) => !isHero(el))
       .forEach((el) => {
         ScrollTrigger.create({
           trigger: el,
-          start: "top 75%",
+          start: "top 88%",
           onEnter: () => el.classList.add("active"),
           once: true,
         });
       });
 
-    // Keep the header out of the way over the home page footer
-    if (variant === "home") {
-      ScrollTrigger.create({
-        trigger: ".foot_cta",
-        start: "top 80%",
-        endTrigger: "#footer",
-        end: "bottom bottom",
-        toggleClass: { targets: ".header", className: "hide" },
-      });
-    }
+    // Keep the header out of the way over the footer
+    ScrollTrigger.create({
+      trigger: footCta ? ".foot_cta" : "#footer",
+      start: "top 80%",
+      endTrigger: "#footer",
+      end: "bottom bottom",
+      toggleClass: { targets: ".header", className: "hide" },
+    });
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
@@ -84,14 +88,15 @@ export default function SiteLayout({
       setLenis(null);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, [variant]);
+  }, [variant, footCta]);
 
   if (variant === "inner") {
     return (
       <>
         <SiteHeader />
         <main className="ip">{children}</main>
-        <InnerFooter />
+        {footCta && <FootCta />}
+        <SiteFooter credit={footerCredit} />
       </>
     );
   }

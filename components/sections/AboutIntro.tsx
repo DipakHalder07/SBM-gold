@@ -5,8 +5,8 @@ export default function AboutIntro({ ctaHref = "/about", ctaLabel = "Explore SBM
     <section id="about" className="home_about bg-primary-dark clr-wht pos-rel">
       <div className="ttl-en scroll_active">
         <img
-            loading="lazy"
-            decoding="async"
+          loading="lazy"
+          decoding="async"
           src="/theme/images/top/about-ttl.svg"
           width="1124"
           height="149"
@@ -17,14 +17,16 @@ export default function AboutIntro({ ctaHref = "/about", ctaLabel = "Explore SBM
       <div className="inner inner-md home_about--cont scroll_active">
         <div className="txtarea">
           <h2 className="ttl ttl-01 txt-lft mgn-btm64">
-            <span className="jp block">ABOUT US</span>
+            <span className="ttl-txt block">ABOUT US</span>
           </h2>
           <h3 className="catch font-en">
-            From Pipes to Profiles.<br />
-            A Legacy of Precision Extrusion.
+            Engineering Quality. Building a Legacy of Trust.
+
           </h3>
           <p className="txt">
-            Backed by SBM GOLD&rsquo;s legacy of quality and innovation, our uPVC doors and windows profiles offer world-class, custom solutions for Indian homes. Crafted with German technology and automated precision, they ensure all-weather durability and superior noise and heat insulation.
+            From pipes and water tanks to UPVC profiles, SBM Gold brings together a diverse range of solutions for homes, businesses and infrastructure.
+            <br />Driven by innovation, precision manufacturing and a commitment to quality, we create products designed for durability, dependable performance and everyday needs.
+
           </p>
           <div className="btn btn-wh">
             <Link href={ctaHref}>{ctaLabel}</Link>
@@ -34,69 +36,55 @@ export default function AboutIntro({ ctaHref = "/about", ctaLabel = "Explore SBM
         <div className="contarea">
           <div className="contarea--row1 flex flex-j-ctr">
             <div className="cont--wrap cont-01 txt-ctr flex flex-j-ctr flex-a-ctr flex-column anime-fade-scale">
-              <span className="sub-ttl font-en">
-                10+ Years of<br />Extrusion Expertise
-              </span>
-              <h4 className="ttl font-en">EXPERIENCE</h4>
               <span className="icon">
                 <img
-            loading="lazy"
-            decoding="async"
+                  loading="lazy"
+                  decoding="async"
                   src="/theme/images/top/about-icn01.svg"
-                  width="166"
-                  height="176"
+                  width="44"
+                  height="44"
                   alt=""
                 />
+              </span>
+              <span className="sub-ttl font-en">
+                10+ Years of<br />Extrusion Expertise
               </span>
             </div>
           </div>
           <div className="contarea--row2 flex flex-j-ctr">
             <div className="cont--wrap cont-02 txt-ctr flex flex-j-ctr flex-a-ctr flex-column anime-fade-scale delay1">
-              <span className="sub-ttl font-en">
-                22,000 MT<br />Yearly Capacity
-              </span>
-              <h4 className="ttl font-en">MANUFACTURING</h4>
               <span className="icon">
                 <img
-            loading="lazy"
-            decoding="async"
+                  loading="lazy"
+                  decoding="async"
                   src="/theme/images/top/about-icn02.svg"
-                  width="176"
-                  height="176"
+                  width="44"
+                  height="44"
                   alt=""
                 />
+              </span>
+              <span className="sub-ttl font-en">
+                22,000 MT Annual<br />Manufacturing<br />Capacity
               </span>
             </div>
             <div className="cont--wrap cont-03 txt-ctr flex flex-j-ctr flex-a-ctr flex-column anime-fade-scale delay2">
-              <span className="sub-ttl font-en">
-                ISO &amp; BIS<br />Certified
-              </span>
-              <h4 className="ttl font-en">QUALITY ASSURANCE</h4>
               <span className="icon">
                 <img
-            loading="lazy"
-            decoding="async"
+                  loading="lazy"
+                  decoding="async"
                   src="/theme/images/top/about-icn03.svg"
-                  width="176"
-                  height="176"
+                  width="44"
+                  height="44"
                   alt=""
                 />
+              </span>
+              <span className="sub-ttl font-en">
+                ISO &amp; BIS Certified<br />Quality Assurance
               </span>
             </div>
           </div>
         </div>
       </div>
-
-      <span className="deco deco-1 stroke wht lg scroll_active anime-diag-rgt delay1">
-        <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-          <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-        </svg>
-      </span>
-      <span className="deco deco-2 fill red xs scroll_active anime-diag-rgt2">
-        <svg width="100%" height="100%" viewBox="0 0 342 388" fill="none">
-          <path d="M273.68 0.5L0.96405 387.5H68.3158L341.036 0.5H273.68Z" />
-        </svg>
-      </span>
     </section>
   );
 }

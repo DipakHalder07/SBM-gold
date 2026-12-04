@@ -32,7 +32,6 @@ export const HEADER_NAV: NavGroup[] = [
   { key: "about", label: "About Us", href: "/about" },
   { key: "products", label: "Products", href: "/products", children: productLinks },
   { key: "partner", label: "Partner", href: "/partner" },
-  { key: "blog", label: "Blog", href: "/blog" },
 ];
 
 export const FOOTER_NAV: NavGroup[] = [

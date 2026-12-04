@@ -1,12 +1,18 @@
 import Link from "next/link";
 
+const OVERVIEW_STATS = [
+  { value: "2,25,000 sq ft", label: "Modern Facility" },
+  { value: "22,000 MT", label: "Annual Capacity" },
+  { value: "300+", label: "Trusted Dealers" },
+];
+
 export default function Company() {
   return (
     <section id="company" className="home_company scroll_active">
       <div className="ttl-en">
         <img
-            loading="lazy"
-            decoding="async"
+          loading="lazy"
+          decoding="async"
           src="/theme/images/top/company-ttl.svg"
           width="926"
           height="170"
@@ -16,94 +22,47 @@ export default function Company() {
       </div>
 
       <div className="contarea">
-        <div className="cont--row row-1">
-          <div className="cont--wrap cont-01">
-            <Link href="/contact" className="cont--link"></Link>
-            <div className="cont--bg">
-              <img
-            loading="lazy"
-            decoding="async"
-                src="/images/sbm/company-01.jpg"
-                width="597"
-                height="440"
-                className="img-cover"
-                alt=""
-              />
-            </div>
-            <div className="cont--wrap--inner">
-              <h3 className="ttl font-en">CEO Message</h3>
-              <h4 className="sub-ttl font-en">MESSAGE</h4>
-              <span className="circle"></span>
-            </div>
+        <article className="company-overview-card">
+          <div className="company-overview-media">
+            <img
+              loading="lazy"
+              decoding="async"
+              src="/images/sbm/company-02.jpg"
+              width="1200"
+              height="896"
+              className="img-cover"
+              alt="SBM GOLD Headquarters in Siliguri"
+            />
           </div>
 
-          <div className="cont--wrap cont-02">
-            <Link href="/about#overview" className="cont--link"></Link>
-            <div className="cont--bg">
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/images/sbm/company-02.jpg"
-                width="597"
-                height="440"
-                className="img-cover"
-                alt="SBM GOLD Headquarters"
-              />
-            </div>
-            <div className="cont--wrap--inner">
-              <h3 className="ttl font-en">Company Overview</h3>
-              <h4 className="sub-ttl font-en">ABOUT</h4>
-              <span className="circle"></span>
-            </div>
-          </div>
+          <div className="company-overview-body">
+            <p className="company-overview-eyebrow font-en">
+              ABOUT &middot; DREAMS &middot; DEDICATION &middot; GROWTH
+            </p>
+            <h3 className="company-overview-ttl font-en">Company Overview</h3>
+            <p className="company-overview-lead">
+              Built in Siliguri by a dedicated team with German extrusion technology — delivering ISO &amp; BIS certified quality from our plant to homes across India.
+            </p>
 
-          <div className="cont--wrap cont-03">
-            <Link href="/contact" className="cont--link"></Link>
-            <div className="cont--bg">
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/images/sbm/company-03.jpg"
-                width="597"
-                height="440"
-                className="img-cover"
-                alt="Our Team"
-              />
-            </div>
-            <div className="cont--wrap--inner">
-              <h3 className="ttl font-en">Our Team</h3>
-              <h4 className="sub-ttl font-en">TEAM</h4>
-              <span className="circle"></span>
-            </div>
-          </div>
-        </div>
+            <dl className="company-overview-stats">
+              {OVERVIEW_STATS.map((stat) => (
+                <div key={stat.label} className="company-overview-stat">
+                  <dt className="company-overview-stat-label">{stat.label}</dt>
+                  <dd className="company-overview-stat-val font-en">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
 
-        <div className="cont--row">
-          <div className="cont--wrap cont-04">
-            <Link href="/about#news" className="cont--link"></Link>
-            <div className="cont--bg">
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/images/sbm/company-04.jpg"
-                width="1792"
-                height="440"
-                className="img-cover"
-                alt="SBM GOLD 2,25,000 sq ft Manufacturing Facility"
-              />
-            </div>
-            <div className="cont--wrap--inner">
-              <div className="ttlarea">
-                <h3 className="ttl font-en">Growth &amp; Excellence</h3>
-                <h4 className="sub-ttl font-en">DREAMS · DEDICATION · GROWTH</h4>
-              </div>
-              <p className="txt">
-                A 2,25,000 sq ft modern manufacturing facility, 22,000 MT capacity, and a trusted network of 300+ dealers.
-              </p>
-              <span className="circle"></span>
+            <div className="company-overview-actions">
+              <Link href="/about#overview" className="company-overview-cta">
+                <span>Explore About Us</span>
+                <span className="company-overview-cta-arrow" aria-hidden="true">
+                  &rsaquo;
+                </span>
+              </Link>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
   );

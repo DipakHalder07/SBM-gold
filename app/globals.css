@@ -2097,10 +2097,6 @@ body .home_recruit::after {
   html body .home_about .cont--wrap .ttl {
     font-size: 14px;
   }
-  /* Keep these narrow card titles clear of their arrow button */
-  body .home_company .cont--row.row-1 .ttl {
-    padding-right: 48px;
-  }
   /* The open menu keeps comfortable tap sizes whatever the rem is */
   body .gnav {
     top: 60px !important;
@@ -2168,17 +2164,13 @@ body .home_recruit::after {
 }
 
 /* the brochure photos are bright, so card text needs a dark wash behind it */
-body .home_quality .cont--wrap .cont--bg::after,
-body .home_company .cont--wrap .cont--bg::after {
+body .home_quality .cont--wrap .cont--bg::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background: linear-gradient(to top, rgba(40, 10, 8, 0.72) 0%, rgba(40, 10, 8, 0.35) 55%, rgba(40, 10, 8, 0.15) 100%);
-}
-body .home_company .cont--wrap.cont-04 .cont--bg::after {
-  background: linear-gradient(to right, rgba(40, 10, 8, 0.78) 0%, rgba(40, 10, 8, 0.45) 60%, rgba(40, 10, 8, 0.2) 100%);
 }
 body .home_quality .cont--wrap.cont-01 .cont--bg::after {
   background: linear-gradient(to top, rgba(20, 5, 4, 0.92) 0%, rgba(20, 5, 4, 0.65) 22%, rgba(20, 5, 4, 0.1) 36%, transparent 48%);
@@ -2223,8 +2215,6 @@ body .home_quality .cont--wrap .txt {
 /* --- Remove Hover Blur Effect Across All Cards --- */
 body .home_quality .cont--wrap .cont--bg::before,
 body .home_quality .cont--wrap:hover .cont--bg::before,
-body .home_company .cont--wrap .cont--bg::before,
-body .home_company .cont--wrap:hover .cont--bg::before,
 .cont--wrap .cont--bg::before,
 .cont--wrap:hover .cont--bg::before {
   display: none !important;
@@ -2243,7 +2233,6 @@ body .home_company .cont--wrap:hover .cont--bg::before,
 /* Paragraphs */
 body .home_products .cont--wrap .txtarea .txt,
 body .home_quality .cont--wrap .txt,
-body .home_company .cont--wrap.cont-04 .txt,
 body .foot_cta--ttl .txt,
 body .foot_cta--copy,
 body .foot_cta--copy .foot_cta_line {
@@ -2272,7 +2261,6 @@ body .fnav--menu .menu-item-has-children > a {
 /* Labels, dates and footer text: never below 14px */
 body .home_feature .cont--wrap .num-decoration .txt,
 body .home_about .cont--wrap .sub-ttl,
-body .home_company .cont--wrap .sub-ttl,
 body .post--date,
 body .cat_list .tag,
 body .foot_cta--contact .cta_tel .hours,
@@ -2368,13 +2356,6 @@ body .hero--cont .txt {
   max-width: max(36rem, 430px);
 }
 
-/* Keep this card's copy clear of its arrow button */
-@media screen and (min-width: 48em) {
-  body .home_company .cont--wrap.cont-04 .txt {
-    padding-right: 6rem;
-  }
-}
-
 /* Footer: keep the link columns on one row */
 @media screen and (min-width: 48em) {
   body .footer .fnav--menu {
@@ -2432,21 +2413,6 @@ body .home_quality .contarea {
   body .home_feature .cont--wrap {
     height: auto;
     min-height: 37.5rem;
-  }
-}
-
-@media screen and (max-width: 47.9375em) {
-  body .home_company .cont--row {
-    height: auto;
-    min-height: 320px;
-  }
-
-  body .home_company .cont--row.row-1 .cont--wrap {
-    min-height: 320px;
-  }
-
-  body .home_company .cont--wrap.cont-04 {
-    min-height: 320px;
   }
 }
 
@@ -2569,17 +2535,6 @@ body.home .home_products {
 body.home .home_products .ttlarea .ttl,
 body.home .home_products .ttlarea .ttl .ttl-txt {
   color: #212121 !important;
-}
-
-/* Company Section: plain light background, same as the products section above it (no red, no fades) */
-body.home .home_company {
-  background-color: #f8f9fa !important;
-}
-
-body.home .home_company::before,
-body.home .home_company::after {
-  content: none !important;
-  display: none !important;
 }
 
 /* ==========================================================================
@@ -3065,10 +3020,6 @@ body .footer .footer--credit a {
     padding-left: 16px;
   }
 
-  body .home_company .ttl-en {
-    padding-right: 16px;
-  }
-
   /* Products: remove the 85% inner cap that shrank cards to ~73% screen width */
   body .home_products .contarea {
     max-width: 100%;
@@ -3082,15 +3033,6 @@ body .footer .footer--credit a {
 
   body .home_products .cont--wrap .txtarea {
     padding: 0 0.5rem;
-  }
-
-  /* Company: override desktop 4rem side padding on phones */
-  body .home_company .contarea {
-    padding: 0 16px;
-  }
-
-  body .home_company .cont--wrap {
-    padding: 1.25rem 1.25rem;
   }
 
   /* Blog card: trim inner side padding so content is not double-indented */

@@ -16,13 +16,24 @@ export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showVideo, setShowVideo] = useState(false);
 
-  // Only phones get the video element, so larger screens never download it
+  // Only phones get the video element, deferred past first paint so hero-mobile-thumb.jpg paints instantly as LCP
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 47.9375em)");
-    const sync = () => setShowVideo(phone.matches);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const sync = () => {
+      if (timer) clearTimeout(timer);
+      if (phone.matches) {
+        timer = setTimeout(() => setShowVideo(true), 250);
+      } else {
+        setShowVideo(false);
+      }
+    };
     sync();
     phone.addEventListener("change", sync);
-    return () => phone.removeEventListener("change", sync);
+    return () => {
+      if (timer) clearTimeout(timer);
+      phone.removeEventListener("change", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -64,7 +75,8 @@ export default function Home() {
                 playsInline
                 width="720"
                 height="1280"
-                preload="auto"
+                poster="/images/sbm/hero-mobile-thumb.jpg"
+                preload="metadata"
               >
                 <source src="/videos/hero-mobile.mp4" type="video/mp4" />
               </video>

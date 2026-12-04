@@ -3056,3 +3056,13 @@ body .footer .footer--credit a {
   }
 }
 
+/* Defer layout and paint of non-sticky below-the-fold sections for faster FCP/LCP */
+body .home_quality,
+body .home_products,
+body .home_recruit,
+body .home_news,
+body .foot_cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+

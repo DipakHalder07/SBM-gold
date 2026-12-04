@@ -50,7 +50,7 @@ export default function SiteHeader() {
               height="130"
               src="/images/logo/sbm-gold-logo-header.png"
               alt="SBM GOLD"
-              fetchPriority="high"
+              decoding="async"
             />
           </Link>
         </LogoTag>

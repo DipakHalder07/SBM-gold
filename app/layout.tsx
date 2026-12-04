@@ -8,7 +8,7 @@ import { organizationSchema, websiteSchema } from "@/lib/seo";
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-base",
 });
 
@@ -108,7 +108,7 @@ export default function RootLayout({
       <head>
         <link
           rel="stylesheet"
-          href="/theme/css/style.css"
+          href="/theme/css/style.css?v=2"
         />
       </head>
       <body className={`home ${plusJakartaSans.className}`} id="top">

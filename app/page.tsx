@@ -7,7 +7,6 @@ import AboutIntro from "@/components/sections/AboutIntro";
 import Strengths from "@/components/sections/Strengths";
 import Quality from "@/components/sections/Quality";
 import ProductsSection from "@/components/sections/ProductsSection";
-import Company from "@/components/sections/Company";
 import Partner from "@/components/sections/Partner";
 import BlogSection from "@/components/sections/BlogSection";
 import PipeEarth from "@/components/sections/PipeEarth";
@@ -119,7 +118,6 @@ export default function Home() {
         <Strengths />
         <Quality />
         <ProductsSection />
-        <Company />
 
         <Partner />
         <BlogSection />

@@ -109,24 +109,10 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="txt anime-fade-up delay1 sp-none">
-                Manufacturers of uPVC doors &amp; windows<br />
-                profiles, WPC door frames, water tanks<br className="sp-none" />
-                &amp; pipes, crafted with German technology.
-              </p>
-              <div className="btn anime-fade-up delay2 sp-none">
-                <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
-                  <span>Explore Products</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* SP Hero */}
-          <div className="hero--cont-sp pc-none scroll_active">
-            <div className="inner">
               <p className="txt anime-fade-up delay1">
-                Manufacturers of uPVC doors &amp; windows profiles, WPC door frames, water tanks &amp; pipes, crafted with German technology.
+                Manufacturers of uPVC doors &amp; windows<br className="sp-none" />{" "}
+                profiles, WPC door frames, water tanks<br className="sp-none" />{" "}
+                &amp; pipes, crafted with German technology.
               </p>
               <div className="btn anime-fade-up delay2">
                 <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
@@ -134,7 +120,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* HDPE PIPE AROUND THE EARTH */}
           <PipeEarth />

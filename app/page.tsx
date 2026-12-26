@@ -13,7 +13,7 @@ import PipeEarth from "@/components/sections/PipeEarth";
 import { scrollToHash } from "@/lib/smoothScroll";
 
 const HERO_VIDEO = {
-  phone: { src: "/videos/hero-mobile.mp4", poster: "/images/sbm/hero-mobile-thumb.jpg", width: 720, height: 1280 },
+  phone: { src: "/videos/hero-phone.mp4", poster: "/images/sbm/hero-phone-thumb.jpg", width: 1080, height: 1920 },
   desktop: { src: "/videos/hero-desktop.mp4", poster: "/images/sbm/hero-desktop-thumb.jpg", width: 1920, height: 1080 },
 };
 
@@ -64,9 +64,9 @@ export default function Home() {
             <picture className="hero-picture">
               <source
                 media="(max-width: 47.9375em)"
-                srcSet="/images/sbm/hero-mobile-thumb.jpg"
-                width="720"
-                height="1280"
+                srcSet="/images/sbm/hero-phone-thumb.jpg"
+                width="900"
+                height="1600"
               />
               <img
                 src="/images/sbm/hero-desktop-thumb.jpg"

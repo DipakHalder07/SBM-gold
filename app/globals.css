@@ -2028,20 +2028,38 @@ body .home_recruit::after {
   }
 }
 
-/* hero still photo replaces the old video on desktop; mobile plays optimized vertical video */
+/* Hero video: a still image paints first, then each screen size plays its own video */
 .hero--movie .hero-picture {
   display: contents;
 }
-@media screen and (min-width: 47.9376em) {
-  .hero--movie .hero-photo {
-    animation: hero-photo-zoom 18s ease-out both;
-    /* products sit on the right of the banner; crop the empty left side first on narrower screens */
-    object-position: right center;
-  }
+
+.hero--movie .hero-shade {
+  display: none;
 }
-@keyframes hero-photo-zoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1); }
+
+/* Soft white fade on the left only, behind the logo and hero copy */
+@media screen and (min-width: 48em) {
+  .hero--movie .hero-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.82) 22%,
+      rgba(255, 255, 255, 0.55) 36%,
+      rgba(255, 255, 255, 0.2) 46%,
+      rgba(255, 255, 255, 0) 56%);
+  }
+
+  body .hero--cont .txt {
+    text-shadow: none;
+  }
+
+  /* The frosted section scrolls over the video, which is darker than the old photo */
+  body .home_mission {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
 }
 
 .hero--movie .hero-video {

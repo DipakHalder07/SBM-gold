@@ -12,21 +12,26 @@ import BlogSection from "@/components/sections/BlogSection";
 import PipeEarth from "@/components/sections/PipeEarth";
 import { scrollToHash } from "@/lib/smoothScroll";
 
+const HERO_VIDEO = {
+  phone: { src: "/videos/hero-mobile.mp4", poster: "/images/sbm/hero-mobile-thumb.jpg", width: 720, height: 1280 },
+  desktop: { src: "/videos/hero-desktop.mp4", poster: "/images/sbm/hero-desktop-thumb.jpg", width: 1920, height: 1080 },
+};
+
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [showVideo, setShowVideo] = useState(false);
+  const [videoFor, setVideoFor] = useState<keyof typeof HERO_VIDEO | null>(null);
 
-  // Only phones get the video element, deferred past first paint so hero-mobile-thumb.jpg paints instantly as LCP
+  // Each screen size downloads only its own video, deferred past first paint so the still image paints instantly as LCP
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 47.9375em)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: ReturnType<typeof setTimeout> | null = null;
     const sync = () => {
       if (timer) clearTimeout(timer);
-      if (phone.matches) {
-        timer = setTimeout(() => setShowVideo(true), 250);
-      } else {
-        setShowVideo(false);
-      }
+      timer = setTimeout(() => {
+        if (phone.matches) setVideoFor("phone");
+        else setVideoFor(reduceMotion.matches ? null : "desktop");
+      }, 250);
     };
     sync();
     phone.addEventListener("change", sync);
@@ -36,19 +41,26 @@ export default function Home() {
     };
   }, []);
 
+  // Play only while the hero is on screen
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.play().catch(() => {});
-    }
-  }, [showVideo]);
+    if (!video) return;
+    video.muted = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [videoFor]);
+
+  const heroVideo = videoFor && HERO_VIDEO[videoFor];
 
   return (
     <SiteLayout>
         <div className="hero">
           <div className="hero--movie pos-rel">
-            {/* Each screen size downloads one image; on phones it shows until the video starts */}
+            {/* Each screen size downloads one image; it shows until the video starts */}
             <picture className="hero-picture">
               <source
                 media="(max-width: 47.9375em)"
@@ -57,30 +69,32 @@ export default function Home() {
                 height="1280"
               />
               <img
-                src="/images/sbm/hero-products.jpg"
-                width="2560"
-                height="1448"
+                src="/images/sbm/hero-desktop-thumb.jpg"
+                width="1920"
+                height="1080"
                 className="img-cover hero-photo"
-                alt="SBM GOLD product range: uPVC windows, WPC door frame, HDPE and uPVC pipes, wall putty and water tanks"
+                alt="Inside the SBM GOLD factory, with stacks of finished profiles ready for dispatch"
                 fetchPriority="high"
               />
             </picture>
-            {showVideo && (
+            {heroVideo && (
               <video
+                key={heroVideo.src}
                 ref={videoRef}
                 className="img-cover hero-video"
                 autoPlay
                 muted
                 loop
                 playsInline
-                width="720"
-                height="1280"
-                poster="/images/sbm/hero-mobile-thumb.jpg"
+                width={heroVideo.width}
+                height={heroVideo.height}
+                poster={heroVideo.poster}
                 preload="metadata"
               >
-                <source src="/videos/hero-mobile.mp4" type="video/mp4" />
+                <source src={heroVideo.src} type="video/mp4" />
               </video>
             )}
+            <div className="hero-shade" aria-hidden="true" />
           </div>
 
           <section className="hero--cont scroll_active">

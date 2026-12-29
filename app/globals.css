@@ -2064,7 +2064,9 @@ body .home_recruit::after {
 
 /* Phone hero: copy sits at the bottom on a white fade, and the middle of the video stays clear */
 @media screen and (max-width: 47.9375em) {
-  .hero--movie,
+  /* .hero prefix: the theme sets .hero--movie to 100vh and loads later, which on real phones
+     (100vh is taller than 100svh while the address bar shows) left a strip of video under the copy */
+  .hero .hero--movie,
   .hero .hero--cont {
     height: 100vh;
     height: 100svh;

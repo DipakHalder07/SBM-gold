@@ -37,6 +37,17 @@ export default function SiteHeader() {
     // Opening or closing the menu re-renders the header's classes, so restore the scrolled state
   }, [isHome, menuOpen]);
 
+  // The header's height changes with screen width; sticky elements sit below it using --header-h
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    });
+    observer.observe(header, { box: "border-box" });
+    return () => observer.disconnect();
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
   const toggleSubmenu = (key: string) => setOpenSubmenus((prev) => ({ ...prev, [key]: !prev[key] }));
 

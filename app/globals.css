@@ -150,6 +150,11 @@ body .cta_tel a {
   letter-spacing: 0.02em;
 }
 
+body a[href^="tel:"] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 body .home_mission .ttl,
 body .home_mission .ttl .txt-lg {
   line-height: 1.15;

@@ -11,7 +11,7 @@ const STANDARD_TAG: Record<string, string> = {
   "wall-putty": "White Cement",
 };
 
-/** Clean shadcn-style product card used on /products and related products. */
+/** Product card: photo, one tag, name and summary, used on /products and related products. */
 export default function ProductCard({ product }: { product: Product }) {
   const tag = STANDARD_TAG[product.slug];
   return (
@@ -20,17 +20,13 @@ export default function ProductCard({ product }: { product: Product }) {
         <img loading="lazy" decoding="async" src={product.image} width="796" height="532" alt={product.imageAlt} />
       </span>
       <span className="sh-pcard--body">
-        <span className="sh-pcard--top">
-          <span className="sh-pcard--cat">{product.category}</span>
-          {tag && <span className="sh-pcard--std">{tag}</span>}
-        </span>
+        <span className="sh-pcard--tag">{tag ?? product.category}</span>
         <span className="sh-pcard--title">{product.name}</span>
         <span className="sh-pcard--desc">{product.short}</span>
-        <span className="sh-pcard--foot">
-          <span>View specifications</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
+        <span className="sh-pcard--more">
+          View product
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-7-7 7 7-7 7" />
           </svg>
         </span>
       </span>

@@ -45,40 +45,25 @@ const APPROVAL_LOGOS: Record<ApprovalItem["code"], { src: string; alt: string; w
   },
 };
 
-/** Official ISI mark pill shown in the product header when SBM Gold holds an active BIS ISI licence. */
-export function IsiMarkBadge({ standard, note }: { standard: string; note: string }) {
-  return (
-    <span className="sh-badge--isi" title={note}>
-      <img src="/images/approvals/isi-mark.svg" alt={`Official ISI mark for ${standard}`} width="24" height="18" />
-      <span className="sh-badge--isi-sep" aria-hidden="true" />
-      <span>{standard} · BIS Licensed</span>
-    </span>
-  );
-}
-
-/** Clean shadcn approvals section with real official logos on every product page. */
+/** Row of official logos for the product's certifications and government approvals. */
 export default function ApprovalsStrip({ items }: { items: ApprovalItem[] }) {
-  const gridClass = items.length > 4 ? "sh-approvals--grid is-six" : "sh-approvals--grid";
   return (
     <section className="sh-approvals" aria-label="Certifications and government approvals">
-      <div className="sh-wrap">
-        <p className="sh-approvals--label">Approvals &amp; Certifications</p>
-        <ul className={gridClass}>
+      <div className="ip-wrap">
+        <ul className={items.length > 4 ? "is-six" : undefined}>
           {items.map((item) => {
             const logo = APPROVAL_LOGOS[item.code];
             return (
-              <li key={`${item.code}-${item.label}`} className="sh-approvals--item">
-                <span className="sh-approvals--logo">
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    width={logo.width}
-                    height={logo.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span className="sh-approvals--copy">
+              <li key={`${item.code}-${item.label}`}>
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>
                   <strong>{item.label}</strong>
                   <span>{item.detail}</span>
                 </span>

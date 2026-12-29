@@ -20,10 +20,9 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
           <img src={current.src} alt={current.alt || ""} width="796" height="532" fetchPriority="high" />
         )}
         {count > 1 && (
-          <>
+          <div className="sh-gallery--bar">
             <button
               type="button"
-              className="sh-gallery--nav is-prev"
               aria-label="Previous photo"
               onClick={() => step(-1)}
             >
@@ -31,9 +30,11 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
                 <path d="m15 18-6-6 6-6" />
               </svg>
             </button>
+            <span aria-live="polite">
+              {active + 1} / {count}
+            </span>
             <button
               type="button"
-              className="sh-gallery--nav is-next"
               aria-label="Next photo"
               onClick={() => step(1)}
             >
@@ -41,10 +42,7 @@ export default function ProductGallery({ images }: { images: GalleryImage[] }) {
                 <path d="m9 18 6-6-6-6" />
               </svg>
             </button>
-            <span className="sh-gallery--count" aria-live="polite">
-              {active + 1} / {count}
-            </span>
-          </>
+          </div>
         )}
       </div>
 

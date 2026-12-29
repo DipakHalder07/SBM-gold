@@ -1,9 +1,9 @@
-import Link from "next/link";
 import SiteLayout from "@/components/SiteLayout";
+import PageIntro from "@/components/inner/PageIntro";
 import ProductBrowser from "@/components/inner/ProductBrowser";
 import JsonLd from "@/components/JsonLd";
 import { products } from "@/lib/products";
-import { breadcrumbSchema, itemListSchema } from "@/lib/seo";
+import { itemListSchema } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -20,64 +20,43 @@ const METRICS = [
 ];
 
 export default function ProductsPage() {
-  const crumbs = [{ label: "Products" }];
-
   return (
     <SiteLayout variant="inner">
+      <JsonLd
+        data={itemListSchema(
+          "SBM GOLD products",
+          products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })),
+        )}
+      />
+      <PageIntro
+        word="Products"
+        title="Our Product Range"
+        image="/images/sbm/hero-products.jpg"
+        crumbs={[{ label: "Products" }]}
+      />
+
       <div className="sh-page">
-        <JsonLd
-          data={[
-            itemListSchema(
-              "SBM GOLD products",
-              products.map((p) => ({ name: p.name, path: `/products/${p.slug}` })),
-            ),
-            breadcrumbSchema(crumbs),
-          ]}
-        />
-
-        <header className="sh-header">
-          <div className="sh-wrap">
-            <nav className="sh-crumb" aria-label="Breadcrumb">
-              <ol>
-                <li>
-                  <Link href="/">Home</Link>
-                  <svg className="sh-crumb--sep" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </li>
-                <li aria-current="page">Products</li>
-              </ol>
-            </nav>
-
-            <div className="sh-badges">
-              <span className="sh-badge sh-badge--brand">Made in Siliguri, West Bengal</span>
-              <span className="sh-badge sh-badge--secondary">ISO &amp; BIS Certified</span>
+        <section id="range" className="sh-section">
+          <div className="ip-wrap">
+            <div className="sh-head">
+              <h2>Made in Siliguri, West Bengal</h2>
+              <p>
+                uPVC windows &amp; doors, B2B uPVC profiles (SBM Gold &amp; Auresta), WPC door frames, IS 4984 HDPE
+                pipes, BIS-licensed IS 4985 uPVC pipes, ISI IS 12701 water tanks and wall putty.
+              </p>
             </div>
-
-            <h1>Our Product Range</h1>
-            <p className="sh-header--lead">
-              uPVC windows &amp; doors, B2B uPVC profiles (SBM Gold &amp; Auresta), WPC door frames, IS 4984 HDPE pipes,
-              BIS-licensed IS 4985 uPVC pipes, ISI IS 12701 water tanks and wall putty.
-            </p>
-          </div>
-        </header>
-
-        <section id="range" className="sh-section sh-section--muted">
-          <div className="sh-wrap">
             <ProductBrowser />
           </div>
         </section>
 
-        <section className="sh-section">
-          <div className="sh-wrap">
-            <div className="sh-section--head">
-              <span className="sh-eyebrow">Manufacturing Scale</span>
+        <section className="sh-section sh-section--soft">
+          <div className="ip-wrap">
+            <div className="sh-head">
               <h2>Engineered at Fulbari, near Siliguri</h2>
             </div>
-
             <ul className="sh-kpis">
               {METRICS.map((item) => (
-                <li key={item.label} className="sh-kpi">
+                <li key={item.label}>
                   <strong>{item.value}</strong>
                   <span>{item.label}</span>
                 </li>

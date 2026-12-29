@@ -10,7 +10,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-base",
+  variable: "--font-jakarta",
 });
 
 export const viewport: Viewport = {
@@ -114,10 +114,10 @@ export default function RootLayout({
       <head>
         <link
           rel="stylesheet"
-          href="/theme/css/style.css?v=2"
+          href="/theme/css/style.css?v=3"
         />
       </head>
-      <body className={`home ${plusJakartaSans.className}`} id="top">
+      <body className={`home ${plusJakartaSans.className} ${plusJakartaSans.variable}`} id="top">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {/* SVG definitions for icons */}
         <svg

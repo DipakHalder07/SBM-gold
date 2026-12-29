@@ -12,63 +12,89 @@ import BlogSection from "@/components/sections/BlogSection";
 import PipeEarth from "@/components/sections/PipeEarth";
 import { scrollToHash } from "@/lib/smoothScroll";
 
+const HERO_VIDEO = {
+  phone: { src: "/videos/hero-phone.mp4", poster: "/images/sbm/hero-phone-thumb.jpg", width: 1080, height: 1920 },
+  desktop: { src: "/videos/hero-desktop.mp4", poster: "/images/sbm/hero-desktop-thumb.jpg", width: 1920, height: 1080 },
+};
+
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [showVideo, setShowVideo] = useState(false);
+  const [videoFor, setVideoFor] = useState<keyof typeof HERO_VIDEO | null>(null);
 
-  // Only phones get the video element, so larger screens never download it
+  // Each screen size downloads only its own video, deferred past first paint so the still image paints instantly as LCP
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 47.9375em)");
-    const sync = () => setShowVideo(phone.matches);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const sync = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (phone.matches) setVideoFor("phone");
+        else setVideoFor(reduceMotion.matches ? null : "desktop");
+      }, 250);
+    };
     sync();
     phone.addEventListener("change", sync);
-    return () => phone.removeEventListener("change", sync);
+    return () => {
+      if (timer) clearTimeout(timer);
+      phone.removeEventListener("change", sync);
+    };
   }, []);
 
+  // Play only while the hero is on screen
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.play().catch(() => {});
-    }
-  }, [showVideo]);
+    if (!video) return;
+    video.muted = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [videoFor]);
+
+  const heroVideo = videoFor && HERO_VIDEO[videoFor];
 
   return (
     <SiteLayout>
         <div className="hero">
           <div className="hero--movie pos-rel">
-            {/* Each screen size downloads one image; on phones it shows until the video starts */}
+            {/* Each screen size downloads one image; it shows until the video starts */}
             <picture className="hero-picture">
               <source
                 media="(max-width: 47.9375em)"
-                srcSet="/images/sbm/hero-mobile-thumb.jpg"
-                width="720"
-                height="1280"
+                srcSet="/images/sbm/hero-phone-thumb.jpg"
+                width="900"
+                height="1600"
               />
               <img
-                src="/images/sbm/hero-products.jpg"
-                width="2560"
-                height="1448"
+                src="/images/sbm/hero-desktop-thumb.jpg"
+                width="1920"
+                height="1080"
                 className="img-cover hero-photo"
-                alt="SBM GOLD product range: uPVC windows, WPC door frame, HDPE and uPVC pipes, wall putty and water tanks"
+                alt="Inside the SBM GOLD factory, with stacks of finished profiles ready for dispatch"
                 fetchPriority="high"
               />
             </picture>
-            {showVideo && (
+            {heroVideo && (
               <video
+                key={heroVideo.src}
                 ref={videoRef}
                 className="img-cover hero-video"
                 autoPlay
                 muted
                 loop
                 playsInline
-                width="720"
-                height="1280"
-                preload="auto"
+                width={heroVideo.width}
+                height={heroVideo.height}
+                poster={heroVideo.poster}
+                preload="metadata"
               >
-                <source src="/videos/hero-mobile.mp4" type="video/mp4" />
+                <source src={heroVideo.src} type="video/mp4" />
               </video>
             )}
+            <div className="hero-shade" aria-hidden="true" />
           </div>
 
           <section className="hero--cont scroll_active">
@@ -83,24 +109,10 @@ export default function Home() {
                   </span>
                 </span>
               </h1>
-              <p className="txt anime-fade-up delay1 sp-none">
-                Manufacturers of uPVC doors &amp; windows<br />
-                profiles, WPC door frames, water tanks<br className="sp-none" />
-                &amp; pipes, crafted with German technology.
-              </p>
-              <div className="btn anime-fade-up delay2 sp-none">
-                <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
-                  <span>Explore Products</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* SP Hero */}
-          <div className="hero--cont-sp pc-none scroll_active">
-            <div className="inner">
               <p className="txt anime-fade-up delay1">
-                Manufacturers of uPVC doors &amp; windows profiles, WPC door frames, water tanks &amp; pipes, crafted with German technology.
+                Manufacturers of uPVC doors &amp; windows<br className="sp-none" />{" "}
+                profiles, WPC door frames, water tanks<br className="sp-none" />{" "}
+                &amp; pipes, crafted with German technology.
               </p>
               <div className="btn anime-fade-up delay2">
                 <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>
@@ -108,7 +120,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* HDPE PIPE AROUND THE EARTH */}
           <PipeEarth />

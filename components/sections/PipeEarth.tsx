@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { initPipeEarth } from "@/lib/pipeEarth";
 
 /**
  * "Our pipes could wrap the whole Earth" section.
@@ -12,8 +11,40 @@ export default function PipeEarth() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current) return;
-    return initPipeEarth(sectionRef.current);
+    const el = sectionRef.current;
+    if (!el) return;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+
+    const boot = async () => {
+      const { initPipeEarth } = await import("@/lib/pipeEarth");
+      if (cancelled || !sectionRef.current) return;
+      cleanup = initPipeEarth(sectionRef.current);
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            obs.disconnect();
+            void boot();
+          }
+        },
+        { rootMargin: "250px 0px" },
+      );
+      obs.observe(el);
+      return () => {
+        cancelled = true;
+        obs.disconnect();
+        cleanup?.();
+      };
+    }
+
+    void boot();
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
   }, []);
 
   const gallery = [1, 2, 3, 4, 5, 6];

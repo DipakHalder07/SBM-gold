@@ -2028,20 +2028,105 @@ body .home_recruit::after {
   }
 }
 
-/* hero still photo replaces the old video on desktop; mobile plays optimized vertical video */
+/* Hero video: a still image paints first, then each screen size plays its own video */
 .hero--movie .hero-picture {
   display: contents;
 }
-@media screen and (min-width: 47.9376em) {
-  .hero--movie .hero-photo {
-    animation: hero-photo-zoom 18s ease-out both;
-    /* products sit on the right of the banner; crop the empty left side first on narrower screens */
-    object-position: right center;
+
+.hero--movie .hero-shade {
+  display: none;
+}
+
+/* Soft white fade on the left only, behind the logo and hero copy */
+@media screen and (min-width: 48em) {
+  .hero--movie .hero-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.82) 22%,
+      rgba(255, 255, 255, 0.55) 36%,
+      rgba(255, 255, 255, 0.2) 46%,
+      rgba(255, 255, 255, 0) 56%);
+  }
+
+  body .hero--cont .txt {
+    text-shadow: none;
+  }
+
+  /* The frosted section scrolls over the video, which is darker than the old photo */
+  body .home_mission {
+    background-color: rgba(255, 255, 255, 0.92);
   }
 }
-@keyframes hero-photo-zoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1); }
+
+/* Phone hero: copy sits at the bottom on a white fade, and the middle of the video stays clear */
+@media screen and (max-width: 47.9375em) {
+  /* .hero prefix: the theme sets .hero--movie to 100vh and loads later, which on real phones
+     (100vh is taller than 100svh while the address bar shows) left a strip of video under the copy */
+  .hero .hero--movie,
+  .hero .hero--cont {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .hero--movie .hero-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0.7) 64px, rgba(255, 255, 255, 0) 130px);
+  }
+
+  /* This fade belongs to the copy, so it scrolls with it */
+  .hero .hero--cont {
+    justify-content: flex-end;
+    background: linear-gradient(to top, #ffffff 0, rgba(255, 255, 255, 0.92) 150px, rgba(255, 255, 255, 0.78) 220px, rgba(255, 255, 255, 0.55) 265px, rgba(255, 255, 255, 0) 325px);
+  }
+
+  body .hero .hero--cont .cont--inner {
+    margin: 0 auto;
+    padding-bottom: 20px;
+  }
+
+  body .hero .hero--cont .ttl {
+    text-align: left;
+  }
+
+  body .hero .hero--cont .ttl--row {
+    display: block;
+  }
+
+  body .hero .hero--cont .ttl .row-01,
+  body .hero .hero--cont .ttl .row-02 {
+    display: block;
+    font-size: clamp(34px, 10.8vw, 52px);
+    line-height: 1.08;
+  }
+
+  body .hero .hero--cont .txt {
+    max-width: 30em;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-shadow: none;
+  }
+
+  body .hero .hero--cont .btn {
+    margin-top: 20px;
+  }
+
+  body .hero .hero--cont .btn a {
+    padding: 19px 24px;
+  }
+
+  /* The frosted section now scrolls straight over the video */
+  body .home_mission {
+    background-color: rgba(255, 255, 255, 0.92);
+  }
 }
 
 .hero--movie .hero-video {
@@ -2388,13 +2473,7 @@ body .hero--cont .txt {
   }
 }
 
-/* Phone hero: red text was lost against the video */
 @media screen and (max-width: 47.9375em) {
-  body .hero--cont .ttl {
-    color: #ffffff;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
-  }
-
   body .home_about .cont--wrap .ttl {
     font-size: 15px;
   }

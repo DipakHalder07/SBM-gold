@@ -878,6 +878,7 @@ body .ip .ip-steps h3 {
   position: absolute;
   left: clamp(20px, 2.4vw, 32px);
   bottom: clamp(18px, 2.2vw, 28px);
+  max-width: 52%;
   z-index: 1;
   color: #ffffff;
   font-size: clamp(18px, 1.6vw, 22px);
@@ -2103,8 +2104,21 @@ body .ip .contact_form--note {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .ip-company {
+    gap: 20px;
+  }
+
   .ip-company--media {
+    display: grid;
+    gap: 12px;
     padding-bottom: 0;
+  }
+
+  .ip-company--main figcaption {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
   }
 
   .ip .home_news {
@@ -2135,8 +2149,16 @@ body .ip .contact_form--note {
   .ip-company .ip-company--inset {
     position: relative;
     right: auto;
-    width: 62%;
-    margin: -56px 12px 0 auto;
+    bottom: auto;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: var(--ip-radius);
+    aspect-ratio: 16 / 10;
+  }
+
+  .ip-company .ip-company--inset img {
+    object-position: center 20%;
   }
 
   .ip-gallery--thumbs {

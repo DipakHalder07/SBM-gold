@@ -105,9 +105,15 @@ export default function ProductDetailPage({ params }: Props) {
             {product.visualTypes && <a href="#types">Types</a>}
             {product.extraTable && <a href="#finishes">Finishes</a>}
             <a href="#features">Features</a>
-            <a href="#specifications">Specifications</a>
-            <a href="#more-products">Related products</a>
-            <Link href={enquireHref}>Enquire now</Link>
+            <a href="#specifications">
+              Spec<span className="sh-nav--long">ification</span>s
+            </a>
+            <a href="#more-products" className="sh-nav--related">
+              Related products
+            </a>
+            <Link href={enquireHref}>
+              Enquire<span className="sh-nav--long"> now</span>
+            </Link>
           </div>
         </nav>
 

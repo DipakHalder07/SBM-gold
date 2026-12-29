@@ -73,7 +73,7 @@ export default function Home() {
                 width="1920"
                 height="1080"
                 className="img-cover hero-photo"
-                alt="Inside the SBM GOLD factory, with stacks of finished profiles ready for dispatch"
+                alt="Inside the SBM Gold manufacturing plant near Siliguri, West Bengal with extruded uPVC profiles ready for dispatch"
                 fetchPriority="high"
               />
             </picture>
@@ -102,17 +102,18 @@ export default function Home() {
               <h1 className="ttl">
                 <span className="ttl--row">
                   <span className="row-01 anime-fade-lft">
-                    Engineered for
+                    uPVC Windows, HDPE Pipes
                   </span>{" "}
                   <span className="row-02 anime-fade-lft">
-                    Indian Homes<span className="ttl-dot">.</span>
+                    &amp; Water Tanks Manufacturer
+                  </span>{" "}
+                  <span className="row-03 anime-fade-lft">
+                    in Siliguri<span className="ttl-dot">.</span>
                   </span>
                 </span>
               </h1>
               <p className="txt anime-fade-up delay1">
-                Manufacturers of uPVC doors &amp; windows<br className="sp-none" />{" "}
-                profiles, WPC door frames, water tanks<br className="sp-none" />{" "}
-                &amp; pipes, crafted with German technology.
+                BIS-licensed uPVC &amp; IS 4984 HDPE pipes, ISI water tanks, German-technology uPVC profiles, WPC frames &amp; wall putty.
               </p>
               <div className="btn anime-fade-up delay2">
                 <Link href="#products" onClick={(e) => scrollToHash("#products", e)}>

@@ -148,7 +148,7 @@ export default function PartnerPage() {
           {products.map((product) => (
             <li key={product.slug}>
               <Link href={`/products/${product.slug}`}>
-                <img loading="lazy" decoding="async" src={product.image} width="398" height="266" alt="" />
+                <img loading="lazy" decoding="async" src={product.image} width="398" height="266" alt={product.imageAlt} />
                 <span>{product.name}</span>
               </Link>
             </li>

@@ -6,7 +6,7 @@ import { productCategories, products, type ProductCategory } from "@/lib/product
 
 type Filter = "All" | ProductCategory;
 
-/** Product grid with category buttons, so visitors can narrow the list. */
+/** Product catalog with shadcn segmented category tabs. */
 export default function ProductBrowser() {
   const [filter, setFilter] = useState<Filter>("All");
   const filters: Filter[] = ["All", ...productCategories];
@@ -14,25 +14,32 @@ export default function ProductBrowser() {
 
   return (
     <>
-      <div className="ip-filter" role="group" aria-label="Filter products by category">
-        {filters.map((item) => {
-          const count = item === "All" ? products.length : products.filter((p) => p.category === item).length;
-          return (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={filter === item}
-              className={filter === item ? "is-active" : ""}
-              onClick={() => setFilter(item)}
-            >
-              {item}
-              <span>{count}</span>
-            </button>
-          );
-        })}
+      <div className="sh-tabs-wrap">
+        <div className="sh-tabs" role="tablist" aria-label="Filter products by category">
+          {filters.map((item) => {
+            const count = item === "All" ? products.length : products.filter((p) => p.category === item).length;
+            const active = filter === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={active ? "is-active" : ""}
+                onClick={() => setFilter(item)}
+              >
+                {item}
+                <span>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="sh-tabs--count">
+          Showing {shown.length} {shown.length === 1 ? "product" : "products"}
+        </p>
       </div>
 
-      <div className="ip-tiles ip-tiles--three">
+      <div className="sh-grid">
         {shown.map((product) => (
           <ProductCard key={product.slug} product={product} />
         ))}

@@ -22,7 +22,7 @@ export default function PageIntro({
     <>
       <header className="ip-hero scroll_active">
         <div className="ip-hero--photo">
-          <img src={image} alt="" width="1600" height="600" fetchPriority="high" />
+          <img src={image} alt={`${title} — SBM Gold Siliguri`} width="1600" height="600" fetchPriority="high" />
         </div>
         {/* A text stroke would also trace the overlapping shapes inside the font's letters */}
         <svg className="ip-hero--filter" aria-hidden="true" width="0" height="0">

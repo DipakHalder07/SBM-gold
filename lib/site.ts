@@ -6,8 +6,12 @@ export const SITE_URL = "https://www.sbmgold.com";
 export const CONTACT = {
   company: "SBM Pipe Industries Private Limited",
   address: "2nd Floor, Metro Plaza, SF Road, Siliguri, West Bengal, India – 734005",
+  plantAddress: "Fulbari Industrial Area, near Siliguri, West Bengal",
   tollFree: "1800-8893-850",
   tollFreeHref: "tel:18008893850",
+  // Set client WhatsApp digits with country code (e.g. "9198XXXXXXXX") once confirmed
+  whatsapp: "",
+  whatsappDisplay: "",
   email: "sbmpipeindustries@gmail.com",
   instagramHandle: "@sbmgold_",
   instagram: "https://www.instagram.com/sbmgold_",
@@ -15,6 +19,14 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/company/sbm-gold/",
   youtube: "https://youtube.com/@sbmgoldindia",
 };
+
+export function whatsappHref(message?: string): string | null {
+  if (!CONTACT.whatsapp) return null;
+  const digits = CONTACT.whatsapp.replace(/\D/g, "");
+  if (!digits) return null;
+  const text = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/${digits}${text}`;
+}
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = NavLink & { key: string; children?: NavLink[] };
@@ -79,9 +91,9 @@ export function pageMetadata(
   description: string,
   path: string,
   image?: string,
-  options: { type?: "website" | "article"; imageAlt?: string } = {},
+  options: { type?: "website" | "article"; imageAlt?: string; exactTitle?: boolean } = {},
 ): Metadata {
-  const fullTitle = `${title} | SBM GOLD`;
+  const fullTitle = options.exactTitle ? title : `${title} | SBM GOLD`;
   const url = `${SITE_URL}${path}`;
   const images = [{ url: image ?? "/images/logo/sbm-gold-logo.png", alt: options.imageAlt ?? fullTitle }];
   return {

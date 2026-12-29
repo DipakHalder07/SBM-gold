@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./inner-pages.css";
+import "./products-ui.css";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
@@ -21,23 +22,28 @@ export const viewport: Viewport = {
 };
 
 const DESCRIPTION =
-  "SBM GOLD makes uPVC doors & windows profiles, WPC door frames, HDPE & uPVC pipes, water tanks and wall putty in Siliguri. ISO & BIS certified.";
+  "SBM Gold manufactures uPVC windows & doors, uPVC profiles (SBM Gold & Auresta), IS 4984 HDPE pipes, BIS-licensed IS 4985 uPVC pipes, ISI IS 12701 water tanks, WPC door frames and wall putty in Siliguri, West Bengal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sbmgold.com"),
-  title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
+  title: "uPVC Windows, HDPE Pipes & Water Tanks Manufacturer in Siliguri | SBM Gold",
   description: DESCRIPTION,
   applicationName: "SBM GOLD",
   keywords: [
     "SBM GOLD",
-    "uPVC profiles",
-    "uPVC windows and doors",
+    "uPVC windows manufacturer in Siliguri",
+    "HDPE pipe manufacturer in Siliguri",
+    "water tank manufacturer in Siliguri",
+    "uPVC profile manufacturer",
+    "Auresta uPVC profiles",
+    "IS 4984 HDPE pipes",
+    "IS 4985 uPVC pipes",
+    "IS 12701 water tanks",
     "WPC door frames",
-    "HDPE pipes",
-    "uPVC pipes",
-    "water tanks",
-    "wall putty",
+    "wall putty Siliguri",
+    "Fulbari plant",
     "Siliguri",
+    "North Bengal",
     "West Bengal",
     "North East India",
   ],
@@ -60,7 +66,7 @@ export const metadata: Metadata = {
   },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
+    title: "uPVC Windows, HDPE Pipes & Water Tanks Manufacturer in Siliguri | SBM Gold",
     description: DESCRIPTION,
     url: "https://www.sbmgold.com/",
     siteName: "SBM GOLD",
@@ -69,7 +75,7 @@ export const metadata: Metadata = {
         url: "/images/logo/sbm-gold-logo.png",
         width: 1200,
         height: 883,
-        alt: "SBM GOLD",
+        alt: "SBM GOLD — Manufacturer of uPVC Windows, HDPE Pipes and Water Tanks in Siliguri",
       },
     ],
     locale: "en_IN",
@@ -77,7 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SBM GOLD | uPVC Doors & Windows Profiles Manufacturer",
+    title: "uPVC Windows, HDPE Pipes & Water Tanks Manufacturer in Siliguri | SBM Gold",
     description: DESCRIPTION,
     images: ["/images/logo/sbm-gold-logo.png"],
   },

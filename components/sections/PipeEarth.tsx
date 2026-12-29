@@ -47,7 +47,14 @@ export default function PipeEarth() {
     };
   }, []);
 
-  const gallery = [1, 2, 3, 4, 5, 6];
+  const gallery = [
+    { num: 1, alt: "Modern home fitted with SBM Gold sliding uPVC windows and doors" },
+    { num: 2, alt: "Automated pipe and profile extrusion lines at the SBM Gold Fulbari plant near Siliguri" },
+    { num: 3, alt: "SBM Gold technician inspecting extruded uPVC window profiles on the shop floor" },
+    { num: 4, alt: "Theysohn extrusion lines manufacturing SBM Gold uPVC profiles in Siliguri" },
+    { num: 5, alt: "uPVC profile lamination and finishing line at the SBM Gold Siliguri plant" },
+    { num: 6, alt: "SBM Gold warehouse team handling wrapped uPVC profile bundles for dispatch" },
+  ];
 
   return (
     <section
@@ -106,16 +113,16 @@ export default function PipeEarth() {
       {/* Seamless infinite scrolling gallery */}
       <div className="imgarea scroll-img">
         <div className="scroll-img--list flex">
-          {[...gallery, ...gallery].map((num, i) => (
+          {[...gallery, ...gallery].map((item, i) => (
             <div key={i} className="img pos-rel">
               <img
                 loading="lazy"
                 decoding="async"
-                src={`/images/sbm/gallery-0${num}.jpg?v=6`}
+                src={`/images/sbm/gallery-0${item.num}.jpg?v=6`}
                 width="640"
                 height="427"
                 className="img-cover"
-                alt={i < gallery.length ? "SBM GOLD manufacturing and product gallery" : ""}
+                alt={i < gallery.length ? item.alt : ""}
                 aria-hidden={i >= gallery.length ? true : undefined}
               />
             </div>

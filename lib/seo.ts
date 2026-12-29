@@ -24,7 +24,7 @@ export function organizationSchema() {
     logo: LOGO,
     image: LOGO,
     description:
-      "Manufacturer of uPVC doors and windows profiles, WPC door frames, HDPE and uPVC pipes, water tanks and wall putty in Siliguri, West Bengal.",
+      "Manufacturer of uPVC windows and doors, uPVC profiles (SBM Gold & Auresta), WPC door frames, IS 4984 HDPE pipes, IS 4985 uPVC pipes, ISI IS 12701 water tanks and wall putty in Siliguri, West Bengal.",
     email: CONTACT.email,
     telephone: "+91-1800-8893-850",
     address: {
@@ -81,8 +81,8 @@ export function productSchema(product: Product) {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${SITE_URL}/products/${product.slug}#product`,
-    name: product.name,
-    description: product.tagline,
+    name: product.h1,
+    description: product.seoDescription,
     url: `${SITE_URL}/products/${product.slug}`,
     image: [product.image, ...(product.gallery ?? []).map((g) => g.src)].map(abs),
     category: product.category,

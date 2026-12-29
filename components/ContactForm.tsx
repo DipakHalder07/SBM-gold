@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { products } from "@/lib/products";
 import { CONTACT } from "@/lib/site";
 
-const ROLES = ["Homeowner", "Builder / Contractor", "Dealer / Distributor", "Other"];
+const ROLES = ["Homeowner", "Builder / Contractor", "Dealer / Distributor", "Fabricator", "Other"];
 const NOT_SURE = "Not sure yet";
 
 const EMPTY = { name: "", phone: "", email: "", city: "", role: ROLES[0], product: NOT_SURE, message: "" };
@@ -13,10 +13,18 @@ const EMPTY = { name: "", phone: "", email: "", city: "", role: ROLES[0], produc
  * There is no mail server behind the site yet, so sending opens the visitor's
  * email app with the message already written, addressed to SBM GOLD.
  */
-export default function ContactForm({ topic }: { topic?: "partner" }) {
-  const [form, setForm] = useState(
-    topic === "partner" ? { ...EMPTY, role: "Dealer / Distributor" } : EMPTY,
-  );
+export default function ContactForm({
+  topic,
+  defaultProduct,
+}: {
+  topic?: "partner";
+  defaultProduct?: string;
+}) {
+  const [form, setForm] = useState({
+    ...EMPTY,
+    role: topic === "partner" ? "Dealer / Distributor" : EMPTY.role,
+    product: defaultProduct ?? EMPTY.product,
+  });
   const [isPartner, setIsPartner] = useState(topic === "partner");
   const [sent, setSent] = useState(false);
 
@@ -28,10 +36,10 @@ export default function ContactForm({ topic }: { topic?: "partner" }) {
     setIsPartner(partner);
     setForm((prev) => ({
       ...prev,
-      product: product ? product.name : prev.product,
+      product: product ? product.name : defaultProduct ?? prev.product,
       role: partner ? "Dealer / Distributor" : prev.role,
     }));
-  }, [topic]);
+  }, [topic, defaultProduct]);
 
   const update = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -39,7 +47,7 @@ export default function ContactForm({ topic }: { topic?: "partner" }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `${isPartner ? "Partner inquiry" : "Website inquiry"}: ${form.product} (${form.name})`;
+    const subject = `${isPartner ? "Dealer / Fabricator inquiry" : "Website inquiry"}: ${form.product} (${form.name})`;
     const body = [
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
@@ -103,7 +111,7 @@ export default function ContactForm({ topic }: { topic?: "partner" }) {
       </div>
 
       <button type="submit" className="contact_form--submit">
-        Send Inquiry
+        {isPartner ? "Send Dealer / Fabricator Inquiry" : "Send Inquiry"}
       </button>
       <p className="contact_form--note" role="status">
         {sent ? (

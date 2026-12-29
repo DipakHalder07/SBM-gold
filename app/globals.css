@@ -487,17 +487,19 @@ body .hero--cont .ttl {
 
 body .hero--cont .ttl .row-01,
 body .hero--cont .ttl .row-02,
+body .hero--cont .ttl .row-03,
 body .hero--cont .ttl .txt-lg {
   display: block;
-  font-size: clamp(36px, 3.75vw, 64px);
+  font-size: clamp(26px, 2.55vw, 42px);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
 }
 
-body .hero--cont .ttl .row-02 {
+body .hero--cont .ttl .row-02,
+body .hero--cont .ttl .row-03 {
   padding-left: 0 !important;
-  margin-top: 0.15em;
+  margin-top: 0.08em;
 }
 
 body .hero--cont .ttl .ttl-dot {
@@ -529,10 +531,11 @@ body .hero--cont .txt {
 @media screen and (max-width: 767px) {
   body .hero--cont .ttl .row-01,
   body .hero--cont .ttl .row-02,
+  body .hero--cont .ttl .row-03,
   body .hero--cont .ttl .txt-lg {
-    font-size: clamp(26px, 6.5vw, 32px);
-    letter-spacing: -0.03em;
-    line-height: 1.2;
+    font-size: clamp(22px, 5.8vw, 30px);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
   }
   .hero--cont .txt {
     max-width: 100%;
@@ -546,9 +549,10 @@ body .hero--cont .txt {
     align-items: baseline;
     column-gap: 0.35em;
   }
-  body .hero--cont .ttl .row-02 {
+  body .hero--cont .ttl .row-02,
+  body .hero--cont .ttl .row-03 {
     padding-left: 0;
-    margin-top: 0;
+    margin-top: 0.06em;
   }
 }
 
@@ -568,6 +572,12 @@ body .hero--cont .txt {
   line-height: 1.65;
   letter-spacing: -0.005em;
   margin-top: 0.75rem;
+}
+
+@media screen and (min-width: 48em) {
+  body .home_products .contarea {
+    row-gap: 7.5rem;
+  }
 }
 
 /* --- Desktop Navigation --- */
@@ -1090,7 +1100,7 @@ body .hero--cont .txt {
 
   .head_sub_nav--wrap.is-open,
   .menu-item-has-children.active > .head_sub_nav--wrap {
-    max-height: 350px !important;
+    max-height: 480px !important;
     opacity: 1 !important;
     pointer-events: auto !important;
     padding: 0.4rem 0 0.6rem !important;
@@ -2083,7 +2093,7 @@ body .home_recruit::after {
   /* This fade belongs to the copy, so it scrolls with it */
   .hero .hero--cont {
     justify-content: flex-end;
-    background: linear-gradient(to top, #ffffff 0, rgba(255, 255, 255, 0.92) 150px, rgba(255, 255, 255, 0.78) 220px, rgba(255, 255, 255, 0.55) 265px, rgba(255, 255, 255, 0) 325px);
+    background: linear-gradient(to top, #ffffff 0, rgba(255, 255, 255, 0.94) 170px, rgba(255, 255, 255, 0.82) 250px, rgba(255, 255, 255, 0.56) 310px, rgba(255, 255, 255, 0) 375px);
   }
 
   body .hero .hero--cont .cont--inner {
@@ -2100,10 +2110,11 @@ body .home_recruit::after {
   }
 
   body .hero .hero--cont .ttl .row-01,
-  body .hero .hero--cont .ttl .row-02 {
+  body .hero .hero--cont .ttl .row-02,
+  body .hero .hero--cont .ttl .row-03 {
     display: block;
-    font-size: clamp(34px, 10.8vw, 52px);
-    line-height: 1.08;
+    font-size: clamp(22px, 5.8vw, 30px);
+    line-height: 1.18;
   }
 
   body .hero .hero--cont .txt {

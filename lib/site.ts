@@ -3,6 +3,9 @@ import { products } from "./products";
 
 export const SITE_URL = "https://www.sbmgold.com";
 
+// Google Search Console: paste the "HTML tag" content value here, then publish and press Verify
+export const GOOGLE_SITE_VERIFICATION: string = "";
+
 export const CONTACT = {
   company: "SBM Pipe Industries Private Limited",
   address: "2nd Floor, Metro Plaza, SF Road, Siliguri, West Bengal, India – 734005",

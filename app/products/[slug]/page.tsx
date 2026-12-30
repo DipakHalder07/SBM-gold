@@ -113,7 +113,7 @@ export default function ProductDetailPage({ params }: Props) {
 
         <section id="features" className="sh-feat">
           <div className="sh-feat--band">
-            <img src={product.featureImage} alt="" loading="lazy" decoding="async" />
+            <img src={product.featureImage} alt={product.featureAlt} loading="lazy" decoding="async" />
             <div className="ip-wrap">
               <p className="sh-feat--word" aria-hidden="true">
                 Features

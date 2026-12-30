@@ -4,6 +4,7 @@ import "./globals.css";
 import "./inner-pages.css";
 import "./products-ui.css";
 import JsonLd from "@/components/JsonLd";
+import { GOOGLE_SITE_VERIFICATION } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -52,6 +53,7 @@ export const metadata: Metadata = {
   publisher: "SBM Pipe Industries Private Limited",
   category: "Building materials",
   manifest: "/manifest.webmanifest",
+  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
   formatDetection: { telephone: false, email: false, address: false },
   robots: {
     index: true,

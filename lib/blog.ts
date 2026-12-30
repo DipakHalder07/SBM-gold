@@ -35,7 +35,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "What PN and SDR mean on an IS 4984 HDPE pipe" },
       {
         type: "p",
-        text: "PN indicates the maximum continuous working pressure in bar (roughly kg/cm²) that the pipe can safely handle with water at 20 °C. SDR (Standard Dimension Ratio) is the ratio of outside diameter to minimum wall thickness: a lower SDR number means a thicker wall and a higher pressure class. Across PE63, PE80 and PE100 grades, IS 4984 covers classes from PN 2.5 (SDR 41) up to PN 16 (SDR 6).",
+        text: "PN indicates the maximum continuous working pressure in bar (roughly kg/cm²) that the pipe can safely handle at the reference water temperature in the standard; warmer water lowers the limit. SDR (Standard Dimension Ratio) is the ratio of outside diameter to minimum wall thickness: a lower SDR number means a thicker wall and a higher pressure class. Across PE63, PE80 and PE100 grades, IS 4984 covers classes from PN 2.5 (SDR 41) up to PN 16 (SDR 6).",
       },
       { type: "h2", text: "PN 6 vs PN 10: where each class fits" },
       {

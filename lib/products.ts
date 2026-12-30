@@ -603,7 +603,7 @@ export const products: Product[] = [
       { src: "/images/sbm/emblem-04.jpg?v=2", alt: "Roto-moulding machine manufacturing SBM Gold water tanks at the Siliguri factory" },
       {
         src: "/images/sbm/water-tank-rooftop.jpg",
-        alt: "Blue and green ribbed overhead water storage tanks installed on an Indian concrete rooftop with green hills behind",
+        alt: "Blue and green SBM Gold ribbed overhead water storage tanks installed on an Indian concrete rooftop with green hills behind",
       },
     ],
     features: [

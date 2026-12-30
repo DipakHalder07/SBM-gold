@@ -339,15 +339,15 @@ export const products: Product[] = [
       "100% waterproof and termite-proof WPC door frames manufactured in Siliguri by SBM Gold. Ready to install and paint in 5×2.5, 4×2.5 and 3×2 inch sizes.",
     h1: "WPC Door Frames Manufacturer in Siliguri",
     category: "Doors & Windows",
-    heroImage: "/images/sbm/company-04.jpg",
-    heroAlt: "SBM Gold factory floor near Siliguri with production lines and finished stock",
+    heroImage: "/images/sbm/wpc-door-frame-installed.jpg",
+    heroAlt: "Off-white SBM Gold WPC door frame installed in a modern Indian home doorway with the door open",
     stats: [
       { value: "100%", label: "Waterproof" },
       { value: "3", label: "Standard sizes" },
       { value: "5×2.5 in", label: "Largest section" },
     ],
-    featureImage: "/images/sbm/gallery-01.jpg",
-    featureAlt: "Modern two-storey home with large windows beside a swimming pool",
+    featureImage: "/images/sbm/wpc-door-frame-closeup.jpg",
+    featureAlt: "Close-up cross-section of a cut WPC door frame corner showing its solid, dense composite texture",
     short:
       "Wood-like WPC door frames that are 100% waterproof, termite-proof and stronger than timber. Ready to install and paint in 5×2.5, 4×2.5 and 3×2 inches.",
     tagline:
@@ -359,6 +359,16 @@ export const products: Product[] = [
     ],
     image: "/images/sbm/product-02.jpg",
     imageAlt: "SBM Gold waterproof and termite-proof WPC door frame manufactured in Siliguri",
+    gallery: [
+      {
+        src: "/images/sbm/wpc-door-frame-installed.jpg",
+        alt: "Off-white SBM Gold WPC door frame installed in a modern Indian home doorway with the door open",
+      },
+      {
+        src: "/images/sbm/wpc-door-frame-closeup.jpg",
+        alt: "Close-up cross-section of a cut WPC door frame corner showing its solid, dense composite texture",
+      },
+    ],
     features: [
       {
         title: "100% Waterproof",
@@ -520,6 +530,10 @@ export const products: Product[] = [
     gallery: [
       { src: "/images/sbm/recruit-slide-06.jpg", alt: "SBM Gold drip irrigation line watering seedlings" },
       { src: "/images/sbm/recruit-slide-05.jpg", alt: "Bundles of SBM Gold IS 4985 uPVC pipes packed in Siliguri" },
+      {
+        src: "/images/sbm/borewell-casing-pipe.jpg",
+        alt: "Blue rigid uPVC borewell casing pipes stacked beside a drilling rig in a green Indian field",
+      },
     ],
     features: [
       {
@@ -587,6 +601,10 @@ export const products: Product[] = [
     gallery: [
       { src: "/images/sbm/feature-02.jpg?v=3", alt: "SBM Gold IS 12701 multi-layer water tanks in Siliguri" },
       { src: "/images/sbm/emblem-04.jpg?v=2", alt: "Roto-moulding machine manufacturing SBM Gold water tanks at the Siliguri factory" },
+      {
+        src: "/images/sbm/water-tank-rooftop.jpg",
+        alt: "Blue and green ribbed overhead water storage tanks installed on an Indian concrete rooftop with green hills behind",
+      },
     ],
     features: [
       {
@@ -637,7 +655,13 @@ export const products: Product[] = [
     ],
     image: "/images/sbm/product-wall-putty-centered.jpg",
     imageAlt: "SBM Gold white cement wall putty bags manufactured in Siliguri",
-    gallery: [{ src: "/images/sbm/recruit-slide-03.jpg", alt: "SBM Gold interior and exterior wall putty bags ready for dispatch" }],
+    gallery: [
+      { src: "/images/sbm/recruit-slide-03.jpg", alt: "SBM Gold interior and exterior wall putty bags ready for dispatch" },
+      {
+        src: "/images/sbm/wall-putty-application.jpg",
+        alt: "Painter spreading white wall putty on an interior plastered wall with a steel putty blade",
+      },
+    ],
     features: [
       {
         title: "Smooth Base for Paint",

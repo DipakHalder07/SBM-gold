@@ -5,7 +5,6 @@ import ProductGallery from "@/components/ProductGallery";
 import ContactForm from "@/components/ContactForm";
 import ApprovalsStrip from "@/components/inner/ApprovalsStrip";
 import ProductHero from "@/components/inner/ProductHero";
-import ProductSectionNav from "@/components/inner/ProductSectionNav";
 import ProductCard from "@/components/inner/ProductCard";
 import JsonLd from "@/components/JsonLd";
 import { productSchema } from "@/lib/seo";
@@ -32,6 +31,18 @@ function Check() {
     </svg>
   );
 }
+
+// Titles are set in capitals; "uPVC" keeps its small u
+const keepUpvc = (text: string) =>
+  text.split(/(uPVC)/).map((part, i) =>
+    part === "uPVC" ? (
+      <span key={i} className="sh-asis">
+        uPVC
+      </span>
+    ) : (
+      part
+    )
+  );
 
 export async function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -60,17 +71,11 @@ export default function ProductDetailPage({ params }: Props) {
       <div className="sh-page">
         <ProductHero product={product} enquireHref={enquireHref} />
 
-        <ProductSectionNav
-          hasTypes={Boolean(product.visualTypes)}
-          hasFinishes={Boolean(product.extraTable)}
-          enquireHref={enquireHref}
-        />
-
         <section id="overview" className="sh-section">
           <div className="ip-wrap">
             <div className="sh-overview">
               <div className="sh-prose">
-                <h2>{product.name}</h2>
+                <h2>{keepUpvc(product.name)}</h2>
                 {product.overview.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -106,21 +111,51 @@ export default function ProductDetailPage({ params }: Props) {
 
         <ApprovalsStrip items={product.approvals} />
 
+        <section id="features" className="sh-feat">
+          <div className="sh-feat--band">
+            <img src={product.featureImage} alt="" loading="lazy" decoding="async" />
+            <div className="ip-wrap">
+              <p className="sh-feat--word" aria-hidden="true">
+                Features
+              </p>
+              <h2>Why choose our {keepUpvc(product.name)}</h2>
+            </div>
+          </div>
+          <div className="ip-wrap">
+            <ol className="sh-feat--cards">
+              {product.features.map((feature, i) => (
+                <li key={feature.title}>
+                  <span className="sh-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {product.visualTypes && (
           <section id="types" className="sh-section">
             <div className="ip-wrap">
               <div className="sh-head">
-                <h2>{product.visualTypes.title}</h2>
+                <h2>{keepUpvc(product.visualTypes.title)}</h2>
                 {product.visualTypes.lead && <p>{product.visualTypes.lead}</p>}
               </div>
               <ul className="sh-types">
-                {product.visualTypes.items.map((item) => (
+                {product.visualTypes.items.map((item, i) => (
                   <li key={item.title}>
                     <div className="sh-types--img">
                       <img src={item.image} alt={item.alt} width="900" height="600" loading="lazy" decoding="async" />
                     </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.detail}</p>
+                    <div className="sh-types--body">
+                      <span className="sh-num" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3>{item.title}</h3>
+                      <p>{item.detail}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -132,7 +167,7 @@ export default function ProductDetailPage({ params }: Props) {
           <section id="finishes" className="sh-section">
             <div className="ip-wrap">
               <div className="sh-head">
-                <h2>{product.extraTable.title}</h2>
+                <h2>{keepUpvc(product.extraTable.title)}</h2>
                 {product.extraTable.lead && <p>{product.extraTable.lead}</p>}
               </div>
               <ul className="sh-finishes">
@@ -154,35 +189,10 @@ export default function ProductDetailPage({ params }: Props) {
           </section>
         )}
 
-        <section id="features" className="sh-section">
-          <div className="ip-wrap">
-            <div className="sh-features">
-              <div className="sh-features--img">
-                <img src={product.featureImage} alt="" loading="lazy" decoding="async" />
-              </div>
-              <div className="sh-features--body">
-                <h2>Key features</h2>
-                <ul className={product.features.length < 4 ? "is-short" : undefined}>
-                  {product.features.map((feature) => (
-                    <li key={feature.title}>
-                      <h3>{feature.title}</h3>
-                      <p>{feature.text}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="specifications" className="sh-section sh-section--soft">
-          <div className="ip-wrap sh-specs">
-            <div className="sh-specs--intro">
+          <div className="ip-wrap">
+            <div className="sh-head">
               <h2>Specifications</h2>
-              <p>Need a size, quantity or price for your project? Our Siliguri team can help.</p>
-              <Link href={enquireHref} className="ip-btn">
-                Get a quote
-              </Link>
             </div>
             <table className="sh-table" aria-label={`${product.name} specifications`}>
               <thead className="sh-sr-only">
@@ -200,6 +210,12 @@ export default function ProductDetailPage({ params }: Props) {
                 ))}
               </tbody>
             </table>
+            <div className="sh-specs--foot">
+              <p>Need a size, quantity or price for your project? Our Siliguri team can help.</p>
+              <Link href={enquireHref} className="ip-btn">
+                Get a quote
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -207,7 +223,7 @@ export default function ProductDetailPage({ params }: Props) {
           <section id="dealer-enquiry" className="sh-section sh-section--soft sh-section--join">
             <div className="ip-wrap">
               <div className="sh-head">
-                <h2>{product.b2bEnquiry.title}</h2>
+                <h2>{keepUpvc(product.b2bEnquiry.title)}</h2>
                 <p>{product.b2bEnquiry.lead}</p>
               </div>
               <div className="sh-b2b">

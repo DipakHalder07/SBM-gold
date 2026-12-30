@@ -179,11 +179,11 @@ body .ip .sh-head p {
   display: none;
 }
 
-/* --- Hero: maroon text panel with a slanted edge, clear photo beside it --- */
+/* --- Hero: full-bleed maroon text panel with a slanted edge, clear photo beside it --- */
 .sh-hero--wrap {
   width: 100%;
   max-width: 100%;
-  padding: 16px 4rem 18px;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -194,7 +194,7 @@ body .ip .sh-head p {
   align-items: center;
   min-height: clamp(430px, 36vw, 560px);
   overflow: hidden;
-  border-radius: calc(var(--sh-r) + 8px);
+  border-radius: 0;
   isolation: isolate;
   background-color: var(--ip-brand);
   color: #ffffff;
@@ -226,7 +226,7 @@ body .ip .sh-head p {
   z-index: 1;
   width: 50%;
   box-sizing: border-box;
-  padding: clamp(32px, 3.6vw, 56px) 0 clamp(32px, 3.6vw, 56px) clamp(28px, 4vw, 60px);
+  padding: clamp(32px, 3.6vw, 56px) 0 clamp(32px, 3.6vw, 56px) 4rem;
 }
 
 body .ip .sh-hero h1 {
@@ -1122,13 +1122,14 @@ body .ip .sh-b2b--side p {
   }
 
   .sh-hero--wrap {
-    padding: 10px 16px 12px;
+    padding: 0;
   }
 
   /* photo on top, text panel under it */
   .sh-hero {
     display: block;
     min-height: 0;
+    border-radius: 0;
   }
 
   .sh-page .sh-hero--photo {
@@ -1147,7 +1148,7 @@ body .ip .sh-b2b--side p {
 
   .sh-hero--cont {
     width: 100%;
-    padding: 14px 18px 20px;
+    padding: 16px 16px 22px;
   }
 
   body .ip .sh-hero h1 {

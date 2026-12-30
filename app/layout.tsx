@@ -5,7 +5,7 @@ import "./inner-pages.css";
 import "./products-ui.css";
 import "./pages-ui.css";
 import JsonLd from "@/components/JsonLd";
-import { GOOGLE_SITE_VERIFICATION } from "@/lib/site";
+import { absoluteUrl, GOOGLE_SITE_VERIFICATION, SHARE_IMAGE } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -18,13 +18,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
-  maximumScale: 2.0,
-  userScalable: true,
   themeColor: "#951F17",
 };
 
 const DESCRIPTION =
-  "SBM Gold manufactures uPVC windows & doors, uPVC profiles (SBM Gold & Auresta), IS 4984 HDPE pipes, BIS-licensed IS 4985 uPVC pipes, ISI IS 12701 water tanks, WPC door frames and wall putty in Siliguri, West Bengal.";
+  "SBM Gold makes uPVC windows and doors, IS 4984 HDPE pipes, ISI-marked uPVC pipes and water tanks, WPC frames and wall putty in Siliguri, West Bengal.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sbmgold.com"),
@@ -67,20 +65,13 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  alternates: { canonical: "/" },
+  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     title: "uPVC Windows, HDPE Pipes & Water Tanks Manufacturer in Siliguri | SBM Gold",
     description: DESCRIPTION,
     url: "https://www.sbmgold.com/",
     siteName: "SBM GOLD",
-    images: [
-      {
-        url: "/images/logo/sbm-gold-logo.png",
-        width: 1200,
-        height: 883,
-        alt: "SBM GOLD — Manufacturer of uPVC Windows, HDPE Pipes and Water Tanks in Siliguri",
-      },
-    ],
+    images: [SHARE_IMAGE],
     locale: "en_IN",
     type: "website",
   },
@@ -88,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "uPVC Windows, HDPE Pipes & Water Tanks Manufacturer in Siliguri | SBM Gold",
     description: DESCRIPTION,
-    images: ["/images/logo/sbm-gold-logo.png"],
+    images: [SHARE_IMAGE],
   },
   icons: {
     icon: [
@@ -113,14 +104,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={plusJakartaSans.variable}>
       <head>
         <link
           rel="stylesheet"
           href="/theme/css/style.css?v=3"
         />
       </head>
-      <body className={`home ${plusJakartaSans.className} ${plusJakartaSans.variable}`} id="top">
+      <body className={`home ${plusJakartaSans.className}`} id="top">
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {/* SVG definitions for icons */}
         <svg

@@ -18,7 +18,7 @@ export default function FeatureBand({
   return (
     <section id={id} className="sh-feat">
       <div className="sh-feat--band">
-        <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+        <img src={image} alt={imageAlt} width="1200" height="800" loading="lazy" decoding="async" />
         <div className="ip-wrap">
           <p className="sh-feat--word" aria-hidden="true">
             {word}

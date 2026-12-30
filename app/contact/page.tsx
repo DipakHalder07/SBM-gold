@@ -6,7 +6,7 @@ import Section from "@/components/inner/Section";
 import { CONTACT, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Contact Us",
+  "Contact Our Siliguri Office, Call 1800-8893-850",
   "Talk to SBM GOLD about uPVC windows and doors, WPC door frames, water tanks, pipes and wall putty. Call toll free 1800-8893-850 or send us an inquiry.",
   "/contact",
 );

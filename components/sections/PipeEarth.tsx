@@ -16,7 +16,10 @@ export default function PipeEarth() {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
+    let started = false;
     const boot = async () => {
+      if (started) return;
+      started = true;
       const { initPipeEarth } = await import("@/lib/pipeEarth");
       if (cancelled || !sectionRef.current) return;
       cleanup = initPipeEarth(sectionRef.current);
@@ -30,11 +33,18 @@ export default function PipeEarth() {
             void boot();
           }
         },
-        { rootMargin: "250px 0px" },
+        // wait until part of the section is really on screen, so the first view loads without it
+        { rootMargin: "0px 0px -15% 0px" },
       );
       obs.observe(el);
+      // If nobody has scrolled yet, get the globe ready quietly once the first view has settled
+      const early = setTimeout(() => {
+        obs.disconnect();
+        void boot();
+      }, 3000);
       return () => {
         cancelled = true;
+        clearTimeout(early);
         obs.disconnect();
         cleanup?.();
       };

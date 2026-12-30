@@ -42,7 +42,9 @@ Open http://localhost:3000.
 
 ```bash
 npm run build
-npm start
 ```
 
-The site can be deployed to any Node.js host or to Vercel without extra settings. If the domain changes, update `SITE_URL` in `lib/site.ts`.
+`npm run build` writes the finished site to `out/`. Upload everything inside `out/` (including the hidden `.htaccess`) to `public_html` on the host.
+`scripts/post-build.js` adds smaller WebP copies of the photos to `out/`; the photos in `public/` stay as they are.
+
+If the domain changes, update `SITE_URL` in `lib/site.ts` and the redirects in `public/.htaccess`.

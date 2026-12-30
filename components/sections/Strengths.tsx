@@ -25,13 +25,13 @@ export default function Strengths() {
               />
             </div>
             <div className="txtarea">
-              <h4 className="ttl flex flex-a-ctr font-en">
+              <h3 className="ttl flex flex-a-ctr font-en">
                 <span className="num-decoration font-en flex flex-column flex-a-ctr">
                   <span className="txt">FEATURE</span>
                   <span className="num">01</span>
                 </span>
                 uPVC Profiles:<br />German Technology, Indian Strength
-              </h4>
+              </h3>
               <p className="txt">
                 Multi-chambered profiles built to European standards, available in Oak Wood, Walnut, Black, White and Grey.
               </p>
@@ -59,13 +59,13 @@ export default function Strengths() {
               />
             </div>
             <div className="txtarea">
-              <h4 className="ttl flex flex-a-ctr font-en">
+              <h3 className="ttl flex flex-a-ctr font-en">
                 <span className="num-decoration font-en flex flex-column flex-a-ctr">
                   <span className="txt">FEATURE</span>
                   <span className="num">02</span>
                 </span>
                 uPVC Windows &amp; Doors:<br />Built for Every Weather
-              </h4>
+              </h3>
               <p className="txt">
                 Termite-proof and weather-sealed, with better noise and heat insulation, advanced locking and a 20-year warranty.
               </p>
@@ -93,13 +93,13 @@ export default function Strengths() {
               />
             </div>
             <div className="txtarea">
-              <h4 className="ttl flex flex-a-ctr font-en">
+              <h3 className="ttl flex flex-a-ctr font-en">
                 <span className="num-decoration font-en flex flex-column flex-a-ctr">
                   <span className="txt">FEATURE</span>
                   <span className="num">03</span>
                 </span>
                 Water Tanks:<br />Pure Water, Layer by Layer
-              </h4>
+              </h3>
               <p className="txt">
                 Food-grade, UV-resistant and anti-bacterial tanks from 100L to 10,000L, with up to 4 layers and ISI marking.
               </p>
@@ -130,13 +130,13 @@ export default function Strengths() {
               />
             </div>
             <div className="txtarea">
-              <h4 className="ttl flex flex-a-ctr font-en">
+              <h3 className="ttl flex flex-a-ctr font-en">
                 <span className="num-decoration font-en flex flex-column flex-a-ctr">
                   <span className="txt">FEATURE</span>
                   <span className="num">04</span>
                 </span>
                 Pipes:<br />From Homes to Fields
-              </h4>
+              </h3>
               <p className="txt">
                 From your home’s plumbing to farm irrigation and city water lines, SBM GOLD pipes deliver leak-proof, long-lasting flow.
               </p>
@@ -167,13 +167,13 @@ export default function Strengths() {
               />
             </div>
             <div className="txtarea">
-              <h4 className="ttl flex flex-a-ctr font-en">
+              <h3 className="ttl flex flex-a-ctr font-en">
                 <span className="num-decoration font-en flex flex-column flex-a-ctr">
                   <span className="txt">FEATURE</span>
                   <span className="num">05</span>
                 </span>
                 Wall Putty: The Perfect Base for Every Wall
-              </h4>
+              </h3>
               <p className="txt">
                 A smooth, strong finish that helps paint look better and last longer.
               </p>

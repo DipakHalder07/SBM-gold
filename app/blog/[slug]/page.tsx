@@ -31,7 +31,7 @@ export async function generateStaticParams() {
 export function generateMetadata({ params }: Props) {
   const post = getPost(params.slug);
   if (!post) return {};
-  return pageMetadata(post.title, post.excerpt, `/blog/${post.slug}`, post.image, {
+  return pageMetadata(post.seoTitle ?? post.title, post.excerpt, `/blog/${post.slug}`, post.image, {
     type: "article",
     imageAlt: post.imageAlt,
   });
@@ -51,7 +51,7 @@ export default function BlogPostPage({ params }: Props) {
       <div className="sh-page">
         <div className="sh-hero--wrap">
           <header className="sh-hero pg-arthero">
-            <img className="sh-hero--photo" src={post.image} alt={post.imageAlt} fetchPriority="high" />
+            <img className="sh-hero--photo" src={post.image} alt={post.imageAlt} width="1600" height="900" fetchPriority="high" />
             <div className="sh-hero--cont">
               <Link href="/blog" className="pg-arthero--back">
                 All articles

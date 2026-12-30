@@ -5,6 +5,7 @@ import ProductGallery from "@/components/ProductGallery";
 import ContactForm from "@/components/ContactForm";
 import ApprovalsStrip from "@/components/inner/ApprovalsStrip";
 import FeatureBand from "@/components/inner/FeatureBand";
+import ProductHelp from "@/components/inner/ProductHelp";
 import ProductHero from "@/components/inner/ProductHero";
 import ProductCard from "@/components/inner/ProductCard";
 import JsonLd from "@/components/JsonLd";
@@ -241,6 +242,8 @@ export default function ProductDetailPage({ params }: Props) {
             </div>
           </section>
         )}
+
+        <ProductHelp slug={product.slug} />
 
         <section id="more-products" className="sh-section">
           <div className="ip-wrap">

@@ -23,7 +23,7 @@ export default function Quality() {
               />
             </div>
             <div className="cont--wrap--inner">
-              <h4 className="ttl font-en">ISO Certified Quality</h4>
+              <h3 className="ttl font-en">ISO Certified Quality</h3>
               <p className="txt">
                 Certified to ISO 9001:2015 &amp; ISO 4427. Caliper and wall-thickness checks on every batch keep each profile true to spec.
               </p>
@@ -43,7 +43,7 @@ export default function Quality() {
               />
             </div>
             <div className="cont--wrap--inner">
-              <h4 className="ttl font-en">Automated Extrusion</h4>
+              <h3 className="ttl font-en">Automated Extrusion</h3>
               <p className="txt">PLC-controlled lines hold every profile wall uniform, metre after metre.</p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function Quality() {
               />
             </div>
             <div className="cont--wrap--inner">
-              <h4 className="ttl font-en">Protective Shield</h4>
+              <h3 className="ttl font-en">Protective Shield</h3>
               <p className="txt">Factory-applied film keeps profiles scratch-free from our plant to your site.</p>
             </div>
           </div>

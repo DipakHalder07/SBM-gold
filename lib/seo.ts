@@ -3,14 +3,14 @@
  * its products, articles and where each page sits in the site.
  * Only facts that are on the site are used here: no prices, ratings or dates are made up.
  */
-import { CONTACT, SITE_URL } from "./site";
+import { absoluteUrl as abs, CONTACT, SHARE_IMAGE, SITE_URL } from "./site";
 import type { Product } from "./products";
-import type { BlogPost } from "./blog";
+import { publishedDate, type BlogPost } from "./blog";
+import type { Faq } from "./faqs";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 const LOGO = `${SITE_URL}/images/logo/sbm-gold-logo.png`;
-const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path.split("?")[0]}`);
 
 /** The company: a manufacturer with a head office, toll-free line and Instagram. */
 export function organizationSchema() {
@@ -20,9 +20,9 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: "SBM GOLD",
     legalName: CONTACT.company,
-    url: SITE_URL,
+    url: abs("/"),
     logo: LOGO,
-    image: LOGO,
+    image: abs(SHARE_IMAGE.url),
     description:
       "Manufacturer of uPVC windows and doors, uPVC profiles (SBM Gold & Auresta), WPC door frames, IS 4984 HDPE pipes, IS 4985 uPVC pipes, ISI IS 12701 water tanks and wall putty in Siliguri, West Bengal.",
     email: CONTACT.email,
@@ -35,7 +35,13 @@ export function organizationSchema() {
       postalCode: "734005",
       addressCountry: "IN",
     },
-    areaServed: "IN",
+    areaServed: ["Siliguri", "North Bengal", "West Bengal", "North East India", "India"],
+    knowsAbout: ["uPVC windows and doors", "uPVC profiles", "HDPE pipes", "uPVC pipes", "Water storage tanks", "WPC door frames", "Wall putty"],
+    brand: [
+      { "@type": "Brand", name: "SBM Gold" },
+      { "@type": "Brand", name: "Auresta" },
+    ],
+    location: { "@type": "Place", name: "SBM Gold manufacturing plant", address: CONTACT.plantAddress },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -54,8 +60,9 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": SITE_ID,
-    name: "SBM GOLD",
-    url: SITE_URL,
+    name: "SBM Gold",
+    alternateName: ["SBM GOLD", "SBM Pipe Industries"],
+    url: abs("/"),
     inLanguage: "en-IN",
     publisher: { "@id": ORG_ID },
   };
@@ -80,10 +87,10 @@ export function productSchema(product: Product) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": `${SITE_URL}/products/${product.slug}#product`,
+    "@id": abs(`/products/${product.slug}#product`),
     name: product.h1,
     description: product.seoDescription,
-    url: `${SITE_URL}/products/${product.slug}`,
+    url: abs(`/products/${product.slug}`),
     image: [product.image, ...(product.gallery ?? []).map((g) => g.src)].map(abs),
     category: product.category,
     brand: { "@type": "Brand", name: "SBM GOLD" },
@@ -97,7 +104,8 @@ export function productSchema(product: Product) {
 }
 
 export function articleSchema(post: BlogPost) {
-  const url = `${SITE_URL}/blog/${post.slug}`;
+  const url = abs(`/blog/${post.slug}`);
+  const published = publishedDate(post);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -109,8 +117,22 @@ export function articleSchema(post: BlogPost) {
     mainEntityOfPage: url,
     articleSection: post.category,
     inLanguage: "en-IN",
+    ...(published ? { datePublished: published, dateModified: published } : {}),
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Questions and answers, exactly as they are shown on the page. */
+export function faqSchema(faqs: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
   };
 }
 

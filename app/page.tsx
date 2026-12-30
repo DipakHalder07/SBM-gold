@@ -13,8 +13,8 @@ import PipeEarth from "@/components/sections/PipeEarth";
 import { scrollToHash } from "@/lib/smoothScroll";
 
 const HERO_VIDEO = {
-  phone: { src: "/videos/hero-phone.mp4", poster: "/images/sbm/hero-phone-thumb.jpg", width: 1080, height: 1920 },
-  desktop: { src: "/videos/hero-desktop.mp4", poster: "/images/sbm/hero-desktop-thumb.jpg", width: 1920, height: 1080 },
+  phone: { src: "/videos/hero-phone.mp4", width: 1080, height: 1920 },
+  desktop: { src: "/videos/hero-desktop.mp4", width: 1920, height: 1080 },
 };
 
 export default function Home() {
@@ -88,7 +88,6 @@ export default function Home() {
                 playsInline
                 width={heroVideo.width}
                 height={heroVideo.height}
-                poster={heroVideo.poster}
                 preload="metadata"
               >
                 <source src={heroVideo.src} type="video/mp4" />

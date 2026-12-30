@@ -8,7 +8,7 @@ import { itemListSchema } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Blog",
+  "Blog: uPVC, Pipe & Water Tank Buying Guides",
   "Practical guides from SBM GOLD on choosing uPVC windows, WPC door frames, HDPE and uPVC pipes, water tanks and wall putty.",
   "/blog",
 );

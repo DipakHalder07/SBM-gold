@@ -7,8 +7,8 @@ import { itemListSchema } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Products — uPVC Windows, uPVC Profiles, HDPE Pipes & Water Tanks",
-  "SBM GOLD uPVC windows and doors, uPVC profiles (SBM Gold & Auresta), WPC door frames, IS 4984 HDPE pipes, IS 4985 uPVC pipes, ISI IS 12701 water tanks and wall putty made in Siliguri.",
+  "Products: uPVC Windows, Pipes & Water Tanks",
+  "uPVC windows, doors and profiles, IS 4984 HDPE pipes, ISI-marked uPVC pipes and water tanks, WPC door frames and wall putty, made by SBM Gold in Siliguri.",
   "/products",
 );
 

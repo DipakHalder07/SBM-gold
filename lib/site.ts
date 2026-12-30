@@ -3,6 +3,23 @@ import { products } from "./products";
 
 export const SITE_URL = "https://www.sbmgold.com";
 
+/** Full address of a page or file. Pages end in "/" because that is the address the server answers on. */
+export function absoluteUrl(path = "/"): string {
+  if (path.startsWith("http")) return path;
+  const [pathname, hash] = path.split("?")[0].split("#");
+  const isFile = /\.[a-z0-9]+$/i.test(pathname);
+  const clean = isFile || pathname.endsWith("/") ? pathname : `${pathname}/`;
+  return `${SITE_URL}${clean}${hash ? `#${hash}` : ""}`;
+}
+
+/** Picture shown when a page without its own photo is shared (1200 x 630). */
+export const SHARE_IMAGE = {
+  url: "/images/sbm/share-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Inside the SBM Gold uPVC and pipe manufacturing plant near Siliguri, West Bengal",
+};
+
 // Google Search Console: paste the "HTML tag" content value here, then publish and press Verify
 export const GOOGLE_SITE_VERIFICATION: string = "";
 
@@ -95,9 +112,9 @@ export function pageMetadata(
   image?: string,
   options: { type?: "website" | "article"; imageAlt?: string; exactTitle?: boolean } = {},
 ): Metadata {
-  const fullTitle = options.exactTitle ? title : `${title} | SBM GOLD`;
-  const url = `${SITE_URL}${path}`;
-  const images = [{ url: image ?? "/images/logo/sbm-gold-logo.png", alt: options.imageAlt ?? fullTitle }];
+  const fullTitle = options.exactTitle ? title : `${title} | SBM Gold`;
+  const url = absoluteUrl(path);
+  const images = image ? [{ url: image.split("?")[0], alt: options.imageAlt ?? fullTitle }] : [SHARE_IMAGE];
   return {
     title: fullTitle,
     description,

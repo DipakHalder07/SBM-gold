@@ -11,7 +11,7 @@ import { COMPANY_APPROVALS } from "@/lib/products";
 import { CONTACT, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "About Us",
+  "About Us: uPVC & Pipe Manufacturer in Siliguri",
   "SBM GOLD: 10+ years of extrusion expertise, a 2,25,000 sq ft plant in Siliguri, 22,000 MT a year and 300+ dealers. Our story, strengths and quality.",
   "/about",
   "/images/sbm/company-02.jpg",

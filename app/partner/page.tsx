@@ -8,7 +8,7 @@ import Stats from "@/components/inner/Stats";
 import { CONTACT, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "Become a Partner",
+  "Become a uPVC & Pipe Dealer or Distributor",
   "Become an SBM GOLD distributor, dealer or project partner and sell uPVC, WPC, pipes, water tanks and wall putty across Eastern India.",
   "/partner",
   "/images/sbm/gallery-06.jpg?v=5",

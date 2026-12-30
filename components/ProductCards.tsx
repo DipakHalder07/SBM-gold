@@ -13,10 +13,10 @@ export default function ProductCards({ items, numbered = true }: { items: Produc
             <img loading="lazy" decoding="async" src={product.image} width="398" height="266" alt={product.imageAlt} />
           </div>
           <div className="txtarea">
-            <h4 className="ttl font-en">
+            <h3 className="ttl font-en">
               {product.name}
               <span className="arrow"></span>
-            </h4>
+            </h3>
             <div className="txt">{product.short}</div>
           </div>
         </div>

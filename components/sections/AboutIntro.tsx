@@ -11,7 +11,7 @@ export default function AboutIntro({ ctaHref = "/about", ctaLabel = "Explore SBM
           width="1124"
           height="149"
           className="anime-fade-lft img-specif"
-          alt="Our Service"
+          alt=""
         />
       </div>
       <div className="inner inner-md home_about--cont scroll_active">
@@ -24,7 +24,7 @@ export default function AboutIntro({ ctaHref = "/about", ctaLabel = "Explore SBM
 
           </h3>
           <p className="txt">
-            From pipes and water tanks to UPVC profiles, SBM Gold brings together a diverse range of solutions for homes, businesses and infrastructure.
+            From pipes and water tanks to uPVC profiles, SBM Gold brings together a diverse range of solutions for homes, businesses and infrastructure.
             <br />Driven by innovation, precision manufacturing and a commitment to quality, we create products designed for durability, dependable performance and everyday needs.
 
           </p>

@@ -16,7 +16,7 @@ export default function ProductHero({ product, enquireHref }: { product: Product
       <JsonLd data={breadcrumbSchema(crumbs)} />
       <div className="sh-hero--wrap">
         <header className="sh-hero">
-          <img className="sh-hero--photo" src={product.heroImage} alt={product.heroAlt} fetchPriority="high" />
+          <img className="sh-hero--photo" src={product.heroImage} alt={product.heroAlt} width="1600" height="900" fetchPriority="high" />
           <div className="sh-hero--cont">
             <h1>{title}</h1>
             <p className="sh-hero--lead">{product.tagline}</p>

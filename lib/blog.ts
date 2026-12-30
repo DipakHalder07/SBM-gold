@@ -6,6 +6,8 @@ export type BlogBlock =
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Shorter title for the browser tab and Google, when the headline is over about 50 letters. */
+  seoTitle?: string;
   excerpt: string;
   category: string;
   image: string;
@@ -19,6 +21,7 @@ export type BlogPost = {
 export const posts: BlogPost[] = [
   {
     slug: "hdpe-pipe-pressure-classes-pn6-vs-pn10",
+    seoTitle: "HDPE Pipe Pressure Classes: PN 6 vs PN 10",
     title: "HDPE Pipe Pressure Classes Explained — PN 6 vs PN 10, and Which to Use",
     excerpt:
       "What PN and SDR ratings mean under IS 4984 : 2016, how PN 6 compares with PN 10, and how to specify the right HDPE pipe class for water supply and irrigation.",
@@ -61,6 +64,7 @@ export const posts: BlogPost[] = [
   // LinkedIn articles 1–11 (newest first)
   {
     "slug": "quality-proven-over-time",
+    seoTitle: "Building Quality Is Proven Over Time",
     "title": "A Building Doesn’t Prove Its Quality on Day One. Time Does.",
     "excerpt": "A building can look perfect on inauguration day. Its real quality shows after years of monsoons, heat and everyday use.",
     "category": "Building Insights",
@@ -101,6 +105,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "last-minute-decisions-construction",
+    seoTitle: "Last-Minute Decisions on a Construction Site",
     "title": "A Construction Site Is Only as Strong as Its Last-Minute Decisions",
     "excerpt": "One last-minute decision can undo weeks of careful planning, and the consequences aren't always visible right away.",
     "category": "Building Insights",
@@ -145,6 +150,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "materials-behind-the-scenes",
+    seoTitle: "The Building Materials You Never See",
     "title": "The Most Important Part of a Building Is Often the Part You Never See",
     "excerpt": "Behind the paint, flooring and windows are pipes, tanks and fittings quietly working every single day.",
     "category": "Building Insights",
@@ -277,6 +283,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "drip-irrigation-every-drop",
+    seoTitle: "Drip Irrigation: Water Fields with Less Waste",
     "title": "We’re Running Out of Water. So Why Are We Still Watering Fields the Same Way?",
     "excerpt": "Drip irrigation delivers water closer to the roots, so every drop goes where the plant needs it.",
     "category": "Pipes",
@@ -329,6 +336,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "windows-and-home-temperature",
+    seoTitle: "Do Your Windows Make Your Home Hotter?",
     "title": "Your Home Has a Temperature Problem. Your Windows Might Be Part of It.",
     "excerpt": "Why does one room feel comfortable while another feels like an oven? Sometimes the answer is the windows.",
     "category": "Doors & Windows",
@@ -433,6 +441,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "hdpe-pipes-rust-crack-bend",
+    seoTitle: "Why HDPE Pipes Don’t Rust and Can Bend",
     "title": "A Pipe That Doesn’t Rust. Doesn’t Crack Easily. And Can Bend Without Breaking.",
     "excerpt": "Corrosion resistance, flexibility and strong joints: why HDPE has changed the conversation around modern piping.",
     "category": "Pipes",
@@ -545,6 +554,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "what-quality-means-long-run",
+    seoTitle: "What Quality Means in Manufacturing",
     "title": "What Does “Quality” Actually Mean When You’re Manufacturing for the Long Run?",
     "excerpt": "Anyone can make a product that works today. The real challenge is making one that still works years from now.",
     "category": "Inside SBM GOLD",
@@ -625,6 +635,7 @@ export const posts: BlogPost[] = [
   },
   {
     "slug": "most-important-part-of-a-building",
+    seoTitle: "Hidden Pipes: The Building Part That Matters",
     "title": "The Most Important Part of a Building Is the One You'll Never See",
     "excerpt": "Hidden behind walls, beneath floors and underground is a network that keeps every building running.",
     "category": "Building Insights",
@@ -946,6 +957,16 @@ export const posts: BlogPost[] = [
     ],
   },
 ];
+
+// The blog went live on this day, so earlier dates in the list are only used for ordering
+const BLOG_LAUNCH = "2026.11.20";
+
+/** Real publishing date (YYYY-MM-DD) for search engines, or null when it is not known. */
+export const publishedDate = (post: BlogPost) =>
+  post.date >= BLOG_LAUNCH ? post.date.replace(/\./g, "-") : null;
+
+export const getPostsForProduct = (slug: string, count = 3) =>
+  posts.filter((post) => post.product === slug).slice(0, count);
 
 export const getPost = (slug: string) => posts.find((post) => post.slug === slug);
 

@@ -11,7 +11,7 @@ export default function SiteFooter({ credit = false }: { credit?: boolean }) {
         <div className="footer_top clr-wht">
           <div className="flex flex-j-between flex-sp-block">
             <div className="footer--info">
-              <h2 className="footer--logo">
+              <div className="footer--logo">
                 <Link href="/">
                   <img
                     loading="lazy"
@@ -22,7 +22,7 @@ export default function SiteFooter({ credit = false }: { credit?: boolean }) {
                     alt="SBM GOLD"
                   />
                 </Link>
-              </h2>
+              </div>
               <address className="footer--address">
                 <p>{CONTACT.company}</p>
                 <p>{CONTACT.address}</p>

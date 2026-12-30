@@ -1,10 +1,10 @@
 import Link from "next/link";
 import SiteLayout from "@/components/SiteLayout";
 import ContactForm from "@/components/ContactForm";
+import FeatureBand from "@/components/inner/FeatureBand";
 import PageIntro from "@/components/inner/PageIntro";
-import Section from "@/components/inner/Section";
+import RangeTiles from "@/components/inner/RangeTiles";
 import Stats from "@/components/inner/Stats";
-import { products } from "@/lib/products";
 import { CONTACT, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -14,46 +14,24 @@ export const metadata = pageMetadata(
   "/images/sbm/gallery-06.jpg?v=5",
 );
 
-const ICON_PROPS = {
-  viewBox: "0 0 24 24",
-  width: 24,
-  height: 24,
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
 const PARTNER_TYPES = [
   {
-    icon: (
-      <svg {...ICON_PROPS}>
-        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
-        <circle cx="7" cy="17.5" r="1.8" />
-        <circle cx="17" cy="17.5" r="1.8" />
-      </svg>
-    ),
     title: "Authorized distributor",
     text: "Carry SBM GOLD products in your region and grow alongside our dealer network.",
+    image: "/images/sbm/hero-desktop-thumb.jpg",
+    alt: "Finished uPVC profiles stacked for dispatch in the SBM Gold warehouse",
   },
   {
-    icon: (
-      <svg {...ICON_PROPS}>
-        <path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-5h6v5" />
-      </svg>
-    ),
     title: "Dealer",
     text: "Offer SBM GOLD products to the builders and homeowners in your area.",
+    image: "/images/sbm/hero-products.jpg",
+    alt: "SBM Gold pipes, water tank, wall putty, profiles and windows on display",
   },
   {
-    icon: (
-      <svg {...ICON_PROPS}>
-        <path d="M4 21V5l8-2v18M12 8l8 3v10M3 21h18M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" />
-      </svg>
-    ),
     title: "Project partner",
     text: "Use SBM GOLD products on your building and infrastructure projects, with support from our team.",
+    image: "/images/sbm/gallery-01.jpg",
+    alt: "Modern two-storey home with large windows beside a pool",
   },
 ];
 
@@ -101,100 +79,102 @@ export default function PartnerPage() {
         crumbs={[{ label: "Become a Partner" }]}
       />
 
-      <Section
-        id="types"
-        title="Ways to Partner"
-        plain
-        lead="Join Eastern India's most trusted manufacturing network for uPVC doors and windows, WPC door frames, HDPE pipes, water tanks and wall putty."
-      >
-        <ul className="ip-ptypes">
-          {PARTNER_TYPES.map((type) => (
-            <li key={type.title}>
-              <span className="ip-ptypes--icon" aria-hidden="true">
-                {type.icon}
-              </span>
-              <h3>{type.title}</h3>
-              <p>{type.text}</p>
-              <Link href="#inquiry" className="ip-link">
-                Apply now
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Stats />
-
-      <Section id="why" title="Why Partner With Us" tone="grey" plain>
-        <ul className="ip-benefits">
-          {BENEFITS.map((benefit) => (
-            <li key={benefit.title}>
-              <span className="ip-benefits--tick" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-              </span>
-              <div>
-                <h3>{benefit.title}</h3>
-                <p>{benefit.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="What You Can Offer" plain lead="One partnership, the full SBM GOLD range for your customers.">
-        <ul className="ip-mini">
-          {products.map((product) => (
-            <li key={product.slug}>
-              <Link href={`/products/${product.slug}`}>
-                <img loading="lazy" decoding="async" src={product.image} width="398" height="266" alt={product.imageAlt} />
-                <span>{product.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="How It Works" tone="grey" plain>
-        <ol className="ip-stepper">
-          {STEPS.map((step, i) => (
-            <li key={step.title}>
-              <span className="ip-stepper--num">{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section
-        id="inquiry"
-        title="Partner Inquiry"
-        plain
-        lead="Tell us about your business and where you are based. Our team will get back to you."
-      >
-        <div className="ip-contact">
-          <ContactForm topic="partner" />
-
-          <aside className="ip-contact--side">
-            <div className="ip-contact--partner">
-              <p className="ip-contact--kicker">Prefer to talk?</p>
-              <p className="ip-contact--big">Call our partner team toll free.</p>
-              <a href={CONTACT.tollFreeHref} className="ip-btn ip-btn--light">
-                {CONTACT.tollFree}
-              </a>
+      <div className="sh-page">
+        <section id="types" className="sh-section">
+          <div className="ip-wrap">
+            <div className="sh-head">
+              <h2>Ways to partner</h2>
+              <p>Sell or build with uPVC windows and doors, WPC door frames, pipes, water tanks and wall putty.</p>
             </div>
-            <div className="ip-contact--call">
-              <p className="ip-contact--kicker">Or write to us</p>
-              <a href={`mailto:${CONTACT.email}`} className="ip-contact--mail">
-                {CONTACT.email.split("@")[0]}@<wbr />
-                {CONTACT.email.split("@")[1]}
-              </a>
+            <ul className="sh-types pg-ways">
+              {PARTNER_TYPES.map((type, i) => (
+                <li key={type.title}>
+                  <div className="sh-types--img">
+                    <img src={type.image} alt={type.alt} width="900" height="600" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="sh-types--body">
+                    <span className="sh-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{type.title}</h3>
+                    <p>{type.text}</p>
+                    <Link href="#inquiry" className="ip-link">
+                      Apply now
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <FeatureBand
+          id="why"
+          word="Benefits"
+          title="Why partner with us"
+          image="/images/sbm/gallery-05.jpg"
+          imageAlt="SBM Gold team working on uPVC profiles at the plant near Siliguri"
+          items={BENEFITS}
+        />
+
+        <section className="sh-section">
+          <div className="ip-wrap">
+            <div className="sh-head">
+              <h2>What you can offer</h2>
+              <p>One partnership, the full SBM GOLD range for your customers.</p>
             </div>
-          </aside>
-        </div>
-      </Section>
+            <RangeTiles />
+          </div>
+        </section>
+
+        <Stats />
+
+        <section className="sh-section">
+          <div className="ip-wrap">
+            <div className="sh-head">
+              <h2>How it works</h2>
+            </div>
+            <ol className="pg-steps">
+              {STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <span className="sh-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="inquiry" className="sh-section sh-section--soft pg-last">
+          <div className="ip-wrap">
+            <div className="sh-head">
+              <h2>Partner inquiry</h2>
+              <p>Tell us about your business and where you are based. Our team will get back to you.</p>
+            </div>
+            <div className="sh-b2b">
+              <ContactForm topic="partner" />
+              <aside className="sh-b2b--side">
+                <h3>Prefer to talk to our partner team?</h3>
+                <dl>
+                  <dt>Toll free</dt>
+                  <dd>
+                    <a href={CONTACT.tollFreeHref}>{CONTACT.tollFree}</a>
+                  </dd>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                  </dd>
+                  <dt>Head office</dt>
+                  <dd>{CONTACT.address}</dd>
+                </dl>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </div>
     </SiteLayout>
   );
 }

@@ -9,7 +9,7 @@
 
 /* The site's own typeface, for the whole page including header and footer.
    The names in globals.css point at a font that is not installed on most devices. */
-body:has(.sh-page) {
+body:has(.ip) {
   --font-base: var(--font-jakarta), sans-serif;
   --font-heading: var(--font-jakarta), sans-serif;
   --font-primary: var(--font-jakarta), sans-serif;

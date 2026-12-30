@@ -4,6 +4,7 @@ import SiteLayout from "@/components/SiteLayout";
 import ProductGallery from "@/components/ProductGallery";
 import ContactForm from "@/components/ContactForm";
 import ApprovalsStrip from "@/components/inner/ApprovalsStrip";
+import FeatureBand from "@/components/inner/FeatureBand";
 import ProductHero from "@/components/inner/ProductHero";
 import ProductCard from "@/components/inner/ProductCard";
 import JsonLd from "@/components/JsonLd";
@@ -111,30 +112,14 @@ export default function ProductDetailPage({ params }: Props) {
 
         <ApprovalsStrip items={product.approvals} />
 
-        <section id="features" className="sh-feat">
-          <div className="sh-feat--band">
-            <img src={product.featureImage} alt={product.featureAlt} loading="lazy" decoding="async" />
-            <div className="ip-wrap">
-              <p className="sh-feat--word" aria-hidden="true">
-                Features
-              </p>
-              <h2>Why choose our {keepUpvc(product.name)}</h2>
-            </div>
-          </div>
-          <div className="ip-wrap">
-            <ol className="sh-feat--cards">
-              {product.features.map((feature, i) => (
-                <li key={feature.title}>
-                  <span className="sh-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <FeatureBand
+          id="features"
+          word="Features"
+          title={<>Why choose our {keepUpvc(product.name)}</>}
+          image={product.featureImage}
+          imageAlt={product.featureAlt}
+          items={product.features}
+        />
 
         {product.visualTypes && (
           <section id="types" className="sh-section">

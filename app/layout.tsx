@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./inner-pages.css";
 import "./products-ui.css";
+import "./pages-ui.css";
 import JsonLd from "@/components/JsonLd";
 import { GOOGLE_SITE_VERIFICATION } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/seo";

@@ -82,7 +82,7 @@ export type Product = {
 
 // Shown on products that do not carry the ISI mark themselves, so each line says which
 // SBM Gold products the licence or approval belongs to.
-const COMPANY_APPROVALS: ApprovalItem[] = [
+export const COMPANY_APPROVALS: ApprovalItem[] = [
   { code: "BIS", label: "BIS Licensed", detail: "For our uPVC pipes (IS 4985)" },
   { code: "ISI", label: "ISI Mark", detail: "On our uPVC pipes and water tanks" },
   { code: "PHED", label: "WB PHED Approved", detail: "For our HDPE and uPVC pipes" },

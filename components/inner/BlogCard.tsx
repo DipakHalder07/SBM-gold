@@ -1,12 +1,20 @@
 import Link from "next/link";
 import { readingTime, type BlogPost } from "@/lib/blog";
 
-export default function BlogCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+export default function BlogCard({
+  post,
+  featured = false,
+  hidden = false,
+}: {
+  post: BlogPost;
+  featured?: boolean;
+  hidden?: boolean;
+}) {
   return (
-    <Link href={`/blog/${post.slug}`} className={`ip-tile ${featured ? "ip-tile--featured" : ""}`}>
+    <Link href={`/blog/${post.slug}`} className={`ip-tile ${featured ? "ip-tile--featured" : ""}`} hidden={hidden}>
       <span className="ip-tile--img">
         <img loading="lazy" decoding="async" src={post.image} width="796" height="532" alt={post.imageAlt} />
-        {featured && <span className="ip-tile--badge">Featured</span>}
+        {featured && <span className="ip-tile--badge">Latest</span>}
       </span>
       <span className="ip-tile--body">
         <span className="ip-tile--meta">

@@ -56,9 +56,9 @@ export const FOOTER_NAV: NavGroup[] = [
     href: "/about",
     children: [
       { label: "Our Strengths", href: "/about#feature" },
-      { label: "Colour Shades", href: "/about#quality" },
+      { label: "Colour Shades", href: "/products/upvc-profiles#finishes" },
       { label: "Certifications", href: "/about#quality" },
-      { label: "Warranty", href: "/about#quality" },
+      { label: "Warranty", href: "/about#feature" },
       { label: "Company Overview", href: "/about#overview" },
     ],
   },
@@ -69,7 +69,6 @@ export const FOOTER_NAV: NavGroup[] = [
     href: "/about#overview",
     children: [
       { label: "Overview", href: "/about#overview" },
-      { label: "CEO Message", href: "/about#company" },
       { label: "Our Team", href: "/about#company" },
       { label: "Blog", href: "/blog" },
     ],

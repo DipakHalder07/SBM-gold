@@ -20,22 +20,6 @@ body:has(.sh-page) {
   --font-en: var(--font-jakarta), sans-serif;
 }
 
-/* Long product headings: smaller and wider, so the banner stays shallow */
-@media screen and (min-width: 48em) {
-  body:has(.sh-pd) .ip .ip-hero h1 {
-    max-width: min(26em, 42vw);
-    font-size: clamp(18px, 1.7vw, 25px);
-  }
-
-  body:has(.sh-pd) .ip .ip-hero--word {
-    font-size: clamp(56px, 6.6vw, 96px);
-  }
-
-  body:has(.sh-pd) .ip .ip-hero--cont {
-    padding-top: clamp(32px, 3.4vw, 52px);
-  }
-}
-
 .sh-page {
   --sh-line: #e3e3e6;
   --sh-soft: #f5f5f6;
@@ -68,7 +52,7 @@ body:has(.sh-page) {
 
 /* --- Sections --- */
 .sh-page [id] {
-  scroll-margin-top: calc(var(--header-h, 80px) + 70px);
+  scroll-margin-top: calc(var(--header-h, 75px) + 56px);
 }
 
 .sh-section {
@@ -161,31 +145,94 @@ body .ip .sh-head p {
   display: none;
 }
 
-/* --- Product summary --- */
-.sh-pd {
-  display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-  gap: clamp(32px, 4.6vw, 68px);
-  align-items: center;
+/* --- Hero: header-aligned rounded photo card in brand tint --- */
+.sh-hero--wrap {
+  width: 100%;
+  max-width: 100%;
+  padding: 16px 4rem 18px;
+  box-sizing: border-box;
 }
 
-body .ip .sh-pd--cat {
-  margin-bottom: 14px;
-  color: var(--ip-brand);
-  font-size: var(--fs-ui);
+.sh-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(400px, 32vw, 490px);
+  overflow: hidden;
+  border-radius: calc(var(--sh-r) + 8px);
+  isolation: isolate;
+  background-color: #5d120d;
+  color: #ffffff;
+}
+
+.sh-page .sh-hero--photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* dense behind the text, clear on the right so the photo still shows */
+.sh-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(66, 11, 7, 0.72) 0%, rgba(66, 11, 7, 0) 46%),
+    linear-gradient(90deg, rgba(112, 21, 15, 0.95) 0%, rgba(130, 26, 19, 0.86) 50%, rgba(149, 31, 23, 0.16) 100%);
+}
+
+.sh-hero--cont {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(32px, 3.6vw, 52px) clamp(28px, 4vw, 56px) clamp(24px, 2.6vw, 36px);
+}
+
+body .ip .sh-hero h1 {
+  max-width: 22em;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 2.5vw, 38px);
   font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  text-wrap: balance;
 }
 
-body .ip .sh-page .sh-pd h2 {
-  font-size: clamp(32px, 3.7vw, 54px);
-  line-height: 1.06;
-}
-
-body .ip .sh-pd--lead {
-  margin-top: 18px;
-  color: var(--ip-muted);
-  font-size: var(--fs-lead);
+body .ip .sh-hero--lead {
+  max-width: 42em;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(15px, 1.15vw, 17px);
   line-height: 1.6;
+}
+
+.sh-hero .sh-actions {
+  margin-top: 24px;
+}
+
+.sh-page .sh-hero .sh-hero--main {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ip-brand);
+}
+
+.sh-page .sh-hero .sh-hero--main:hover {
+  background-color: #f6e4e2;
+  border-color: #f6e4e2;
+}
+
+.sh-page .sh-hero .ip-btn--ghost {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+}
+
+.sh-page .sh-hero .ip-btn--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.sh-page .sh-hero a:focus-visible {
+  outline-color: #ffffff;
 }
 
 .sh-note {
@@ -215,14 +262,12 @@ body .ip .sh-pd--lead {
 }
 
 .sh-stats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 28px !important;
-  padding: 24px 0 !important;
-  border-top: 1px solid var(--sh-line);
-  border-bottom: 1px solid var(--sh-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px clamp(28px, 4vw, 60px);
+  margin-top: clamp(26px, 3vw, 42px) !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .sh-stats strong,
@@ -231,23 +276,17 @@ body .ip .sh-pd--lead {
 }
 
 .sh-stats strong {
-  color: var(--ip-ink);
-  font-size: clamp(22px, 2.1vw, 31px);
+  font-size: clamp(19px, 1.65vw, 24px);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   white-space: nowrap;
 }
 
 .sh-stats span {
-  margin-top: 6px;
-  color: var(--ip-muted);
+  margin-top: 4px;
   font-size: var(--fs-small);
   line-height: 1.4;
-}
-
-.sh-pd .sh-actions {
-  margin-top: 28px;
 }
 
 /* --- Gallery --- */
@@ -331,14 +370,28 @@ body .ip .sh-pd--lead {
   font-size: var(--fs-small);
 }
 
-/* --- Section menu: stays under the site header --- */
+/* --- Section menu: sits cleanly right below the hero, sticks flush under the site header --- */
+.sh-nav--sentinel {
+  height: 1px;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
 .sh-nav {
   position: sticky;
-  top: var(--header-h, 80px);
+  top: var(--header-h, 75px);
   z-index: 20;
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--sh-line);
   border-bottom: 1px solid var(--sh-line);
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, visibility 0.35s;
+}
+
+.sh-nav.is-stuck {
+  border-top-color: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 /* SiteLayout hides the site header over the contact block and footer: leave with it */
@@ -349,7 +402,8 @@ body:has(.header.hide) .sh-nav {
 
 .sh-nav .ip-wrap {
   display: flex;
-  gap: clamp(22px, 2.8vw, 40px);
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 38px);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -359,18 +413,30 @@ body:has(.header.hide) .sh-nav {
 }
 
 .sh-nav a {
+  position: relative;
   flex: none;
-  padding: 17px 0;
+  padding: 14px 0;
   color: var(--ip-muted);
-  font-size: var(--fs-ui);
+  font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.4;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.sh-nav a:hover {
+.sh-nav a:hover,
+.sh-nav a.is-active {
   color: var(--ip-brand);
+}
+
+.sh-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--ip-brand);
 }
 
 .sh-nav a:last-child {
@@ -378,10 +444,14 @@ body:has(.header.hide) .sh-nav {
   color: var(--ip-brand);
 }
 
+.sh-nav--short {
+  display: none;
+}
+
 /* --- Overview --- */
 .sh-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(32px, 4.6vw, 68px);
   align-items: start;
 }
@@ -408,14 +478,16 @@ body .ip .sh-prose p + p {
 }
 
 .sh-points {
-  padding: clamp(24px, 2.6vw, 38px);
+  margin-top: clamp(32px, 4vw, 60px);
+  padding: clamp(24px, 2.8vw, 42px);
   background-color: var(--sh-soft);
   border-radius: var(--sh-r);
 }
 
 .sh-points ul {
   display: grid;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(24px, 4vw, 56px);
   padding-top: 20px;
 }
 
@@ -830,7 +902,6 @@ body .ip .sh-b2b--side p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sh-pd,
   .sh-overview,
   .sh-specs,
   .sh-b2b,
@@ -838,64 +909,97 @@ body .ip .sh-b2b--side p {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sh-stats {
-    justify-content: start;
-    column-gap: clamp(16px, 7vw, 64px);
-  }
 }
 
 /* --- Phone --- */
 @media screen and (max-width: 47.9375em) {
   .sh-page {
-    --sh-r: 16px;
+    --sh-r: 14px;
     --sh-r-sm: 10px;
+    font-size: 14.5px;
+    word-spacing: normal;
+  }
+
+  .sh-page [id] {
+    scroll-margin-top: calc(var(--header-h, 75px) + 46px);
+  }
+
+  body .ip .sh-page h2 {
+    font-size: 21px;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+  }
+
+  body .ip .sh-page h3 {
+    font-size: 15.5px;
+    line-height: 1.32;
+  }
+
+  .sh-head {
+    margin-bottom: 18px;
+  }
+
+  body .ip .sh-head p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .sh-page .ip-btn,
+  .sh-page .contact_form--submit {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+
+  .sh-page .ip-btn--ghost {
+    padding-right: 24px;
   }
 
   .sh-nav a:last-child {
     margin-left: 0;
   }
 
-  .sh-section:first-child {
-    padding-top: 24px;
-  }
-
   .sh-types,
   .sh-grid,
-  .sh-approvals ul,
-  .sh-approvals ul.is-six,
   .sh-features ul,
   .sh-finishes li {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .sh-finishes {
+    gap: 24px;
+  }
+
   .sh-finishes li {
-    gap: 14px;
+    gap: 10px;
   }
 
   .sh-shades {
     gap: 10px;
-    font-size: 16px;
+    font-size: 13.5px;
   }
 
   .sh-stats {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 12px;
+    column-gap: 10px;
+    margin-top: 20px !important;
+    padding-top: 14px !important;
   }
 
   .sh-stats strong {
-    font-size: 21px;
+    font-size: 17px;
   }
 
-  .sh-approvals ul {
-    gap: 18px;
+  .sh-stats span {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.35;
   }
 
   .sh-gallery--thumbs {
     gap: 8px;
-  }
-
-  .sh-features--img {
-    min-height: 220px;
+    padding-top: 10px !important;
   }
 
   .sh-actions .ip-btn {
@@ -905,88 +1009,189 @@ body .ip .sh-b2b--side p {
 
   .sh-table th,
   .sh-table td {
-    padding: 15px 0;
+    padding: 11px 0;
+    font-size: 13.5px;
   }
 
-  /* related products become a short list */
+  /* related products become a compact list */
   .sh-grid--related {
-    gap: 12px;
+    gap: 10px;
   }
 
   .sh-grid--related .sh-pcard {
     display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     align-items: stretch;
   }
 
   .sh-grid--related .sh-pcard--img {
     aspect-ratio: auto;
-    min-height: 104px;
+    min-height: 88px;
   }
 
   .sh-grid--related .sh-pcard--body {
     justify-content: center;
-    padding: 16px;
+    padding: 12px 14px;
+  }
+
+  .sh-grid--related .sh-pcard--tag {
+    margin-bottom: 3px;
+    font-size: 11.5px;
   }
 
   .sh-grid--related .sh-pcard--title {
-    font-size: 19px;
+    font-size: 15.5px;
   }
 
   .sh-grid--related .sh-pcard--desc,
   .sh-grid--related .sh-pcard--more {
     display: none;
   }
-}
 
-/* --- Phone: shorter pages, nothing cut off --- */
-@media screen and (max-width: 47.9375em) {
   .sh-section {
-    padding: 40px 0;
+    padding: 32px 0;
   }
 
   .sh-section--soft + .sh-section:not(.sh-section--soft),
   .sh-approvals + .sh-section:not(.sh-section--soft) {
-    padding-top: 40px;
+    padding-top: 32px;
   }
 
   .sh-section--join {
     padding-top: 0;
   }
 
-  body .ip .sh-head p,
-  body .ip .sh-pd--lead {
-    font-size: 16px;
+  .sh-overview {
+    gap: 20px;
+  }
+
+  .sh-overview h2 {
+    margin-bottom: 12px !important;
+  }
+
+  body .ip .sh-prose p {
+    font-size: 14.5px;
+    line-height: 1.65;
   }
 
   body .ip .sh-prose p:first-of-type {
-    font-size: 17px;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
-  /* every menu item fits on one line */
-  .sh-nav .ip-wrap {
-    justify-content: space-between;
+  body .ip .sh-prose p + p {
+    margin-top: 12px;
+  }
+
+  .sh-note {
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+
+  .sh-hero--wrap {
+    padding: 10px 16px 12px;
+  }
+
+  .sh-hero {
+    min-height: 0;
+    border-radius: 18px;
+  }
+
+  .sh-hero::after {
+    background: linear-gradient(0deg, rgba(92, 16, 11, 0.96) 0%, rgba(122, 24, 17, 0.86) 58%, rgba(149, 31, 23, 0.42) 100%);
+  }
+
+  .sh-hero--cont {
+    padding: 44px 18px 20px;
+  }
+
+  body .ip .sh-hero h1 {
+    font-size: clamp(21px, 5.6vw, 25px);
+    line-height: 1.2;
+  }
+
+  body .ip .sh-hero--lead {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .sh-hero .sh-actions {
+    margin-top: 18px;
     gap: 8px;
   }
 
-  .sh-nav a {
-    font-size: var(--fs-small);
+  .sh-points {
+    margin-top: 22px;
+    padding: 18px 16px;
   }
 
+  .sh-points ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .sh-points li {
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .sh-points svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+
+  .sh-overview .sh-gallery {
+    order: -1;
+  }
+
+  .sh-specs {
+    gap: 20px;
+  }
+
+  body .ip .sh-specs--intro p {
+    margin: 8px 0 16px;
+    font-size: 14px;
+  }
+
+  .sh-table th {
+    width: 40%;
+    padding-right: 12px;
+  }
+
+  /* compact sticky bar: every menu item fits cleanly on one line */
+  .sh-nav .ip-wrap {
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .sh-nav a {
+    padding: 11px 0;
+    font-size: 13px;
+  }
+
+  .sh-nav--full,
   .sh-nav--long,
   .sh-nav--related {
     display: none;
   }
 
+  .sh-nav--short {
+    display: inline;
+  }
+
   /* window and door types: swipe sideways */
   .sh-types {
     display: flex;
-    gap: 14px;
-    margin: 0 calc(-1 * clamp(20px, 5vw, 64px)) !important;
-    padding: 0 clamp(20px, 5vw, 64px) 8px !important;
+    gap: 12px;
+    margin: 0 -16px !important;
+    padding: 0 16px 8px !important;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: clamp(20px, 5vw, 64px);
+    scroll-padding-inline: 16px;
     scrollbar-width: none;
   }
 
@@ -995,30 +1200,64 @@ body .ip .sh-b2b--side p {
   }
 
   .sh-types li {
-    flex: 0 0 82%;
+    flex: 0 0 80%;
     scroll-snap-align: start;
   }
 
   .sh-types--img {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
-  /* approvals in two columns */
+  body .ip .sh-types p {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* approvals: clean 2-column compact cards on mobile */
   .sh-approvals ul,
   .sh-approvals ul.is-six {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 16px;
-    padding: 24px 0;
+    gap: 10px;
+    padding: 20px 0;
   }
 
   .sh-approvals li {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+    padding: 12px;
+    background-color: #ffffff;
+    border: 1px solid var(--sh-line);
+    border-radius: 12px;
   }
 
   .sh-page .sh-approvals img {
+    width: 44px;
+    height: 34px;
     object-position: left;
+  }
+
+  .sh-approvals strong {
+    font-size: 13.5px;
+    line-height: 1.3;
+  }
+
+  .sh-approvals li span span {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .sh-features {
+    border-radius: 16px;
+  }
+
+  .sh-features--img {
+    min-height: 175px;
+  }
+
+  .sh-features--body {
+    padding: 22px 18px;
   }
 
   .sh-features ul {
@@ -1027,7 +1266,7 @@ body .ip .sh-b2b--side p {
   }
 
   .sh-features li {
-    padding: 16px 0;
+    padding: 13px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
 
@@ -1035,23 +1274,27 @@ body .ip .sh-b2b--side p {
     padding-bottom: 0;
   }
 
-  .sh-features--img {
-    min-height: 190px;
+  body .ip .sh-features li p {
+    margin-top: 5px;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
 
   .sh-tabs {
     flex-wrap: wrap;
     gap: 8px;
+    margin-bottom: 18px;
   }
 
   .sh-tabs button {
-    padding: 10px 16px;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 
   /* product list: first one large, the rest two to a row */
   .sh-grid:not(.sh-grid--related) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
   .sh-grid--lead .sh-pcard:first-child {
@@ -1059,14 +1302,19 @@ body .ip .sh-b2b--side p {
   }
 
   .sh-grid:not(.sh-grid--related) .sh-pcard--body {
-    padding: 14px;
+    padding: 12px;
+  }
+
+  .sh-grid:not(.sh-grid--related) .sh-pcard--tag {
+    font-size: 11.5px;
+    margin-bottom: 4px;
   }
 
   .sh-grid:not(.sh-grid--related) .sh-pcard--title {
-    font-size: 17px;
+    font-size: 15px;
   }
 
-  .sh-grid:not(.sh-grid--related) .sh-pcard:not(:first-child) .sh-pcard--desc,
+  .sh-grid:not(.sh-grid--related) .sh-pcard--desc,
   .sh-grid:not(.sh-grid--related) .sh-pcard--more {
     display: none;
   }
@@ -1076,11 +1324,27 @@ body .ip .sh-b2b--side p {
   }
 
   .sh-grid--lead .sh-pcard:first-child .sh-pcard--title {
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .sh-grid--lead .sh-pcard:first-child .sh-pcard--desc {
-    margin-bottom: 0;
+    display: block;
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .sh-kpis {
+    gap: 18px 12px;
+  }
+
+  .sh-kpis strong {
+    font-size: 22px;
+  }
+
+  .sh-kpis span {
+    margin-top: 4px;
+    font-size: 12.5px;
   }
 }
 

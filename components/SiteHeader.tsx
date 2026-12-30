@@ -37,15 +37,22 @@ export default function SiteHeader() {
     // Opening or closing the menu re-renders the header's classes, so restore the scrolled state
   }, [isHome, menuOpen]);
 
-  // The header's height changes with screen width; sticky elements sit below it using --header-h
+  // The header's height changes with screen width; sticky elements sit flush below it using --header-h
   useEffect(() => {
     const header = headerRef.current;
-    if (!header || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
-    });
-    observer.observe(header, { box: "border-box" });
-    return () => observer.disconnect();
+    if (!header) return;
+    const sync = () => {
+      const h = Math.floor(header.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty("--header-h", `${h}px`);
+    };
+    sync();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
+    observer?.observe(header, { box: "border-box" });
+    window.addEventListener("resize", sync, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", sync);
+    };
   }, []);
 
   const closeMenu = () => setMenuOpen(false);

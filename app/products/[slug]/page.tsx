@@ -4,7 +4,8 @@ import SiteLayout from "@/components/SiteLayout";
 import ProductGallery from "@/components/ProductGallery";
 import ContactForm from "@/components/ContactForm";
 import ApprovalsStrip from "@/components/inner/ApprovalsStrip";
-import PageIntro from "@/components/inner/PageIntro";
+import ProductHero from "@/components/inner/ProductHero";
+import ProductSectionNav from "@/components/inner/ProductSectionNav";
 import ProductCard from "@/components/inner/ProductCard";
 import JsonLd from "@/components/JsonLd";
 import { productSchema } from "@/lib/seo";
@@ -51,85 +52,44 @@ export default function ProductDetailPage({ params }: Props) {
 
   const enquireHref = product.b2bEnquiry ? "#dealer-enquiry" : `/contact?product=${product.slug}#inquiry`;
   const waUrl = whatsappHref(`Hi SBM Gold, I am interested in ${product.name} (${product.slug}) dealer / fabricator supply.`);
-  const crumbs = [{ label: "Products", href: "/products" }, { label: product.name }];
 
   return (
     <SiteLayout variant="inner">
       <JsonLd data={productSchema(product)} />
-      <PageIntro word={product.banner.word} title={product.h1} image={product.banner.image} crumbs={crumbs} />
 
       <div className="sh-page">
-        <section className="sh-section" aria-label="Product summary">
-          <div className="ip-wrap sh-pd">
-            <ProductGallery images={[{ src: product.image, alt: product.imageAlt }, ...(product.gallery ?? [])]} />
+        <ProductHero product={product} enquireHref={enquireHref} />
 
-            <div className="sh-pd--side">
-              <p className="sh-pd--cat">{product.category}</p>
-              <h2>{product.name}</h2>
-              <p className="sh-pd--lead">{product.tagline}</p>
-
-              {product.isiMark && (
-                <div className="sh-note">
-                  <img src="/images/approvals/isi-mark.svg" alt="ISI mark" width="40" height="30" />
-                  <span>{product.isiMark.standard}, BIS licensed</span>
-                </div>
-              )}
-              {product.statusNote && <div className="sh-note sh-note--dot">{product.statusNote}</div>}
-
-              {product.stats && (
-                <ul className="sh-stats">
-                  {product.stats.map((stat) => (
-                    <li key={stat.label}>
-                      <strong>{stat.value}</strong>
-                      <span>{stat.label}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <div className="sh-actions">
-                <Link href={enquireHref} className="ip-btn">
-                  {product.b2bEnquiry ? "Become a Dealer" : "Enquire Now"}
-                </Link>
-                <a href={CONTACT.tollFreeHref} className="ip-btn ip-btn--ghost">
-                  Call {CONTACT.tollFree}
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <nav className="sh-nav" aria-label="On this page">
-          <div className="ip-wrap">
-            <a href="#overview">Overview</a>
-            {product.visualTypes && <a href="#types">Types</a>}
-            {product.extraTable && <a href="#finishes">Finishes</a>}
-            <a href="#features">Features</a>
-            <a href="#specifications">
-              Spec<span className="sh-nav--long">ification</span>s
-            </a>
-            <a href="#more-products" className="sh-nav--related">
-              Related products
-            </a>
-            <Link href={enquireHref}>
-              Enquire<span className="sh-nav--long"> now</span>
-            </Link>
-          </div>
-        </nav>
+        <ProductSectionNav
+          hasTypes={Boolean(product.visualTypes)}
+          hasFinishes={Boolean(product.extraTable)}
+          enquireHref={enquireHref}
+        />
 
         <section id="overview" className="sh-section">
-          <div className="ip-wrap sh-overview">
-            <div className="sh-prose">
-              <h2>Overview</h2>
-              {product.overview.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {product.approvalsLine && (
-                <p>
-                  <strong>{product.approvalsLine}</strong>
-                </p>
-              )}
+          <div className="ip-wrap">
+            <div className="sh-overview">
+              <div className="sh-prose">
+                <h2>{product.name}</h2>
+                {product.overview.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {product.approvalsLine && (
+                  <p>
+                    <strong>{product.approvalsLine}</strong>
+                  </p>
+                )}
+                {product.isiMark && (
+                  <div className="sh-note">
+                    <img src="/images/approvals/isi-mark.svg" alt="ISI mark" width="40" height="30" />
+                    <span>{product.isiMark.standard}, BIS licensed</span>
+                  </div>
+                )}
+                {product.statusNote && <div className="sh-note sh-note--dot">{product.statusNote}</div>}
+              </div>
+              <ProductGallery images={[{ src: product.image, alt: product.imageAlt }, ...(product.gallery ?? [])]} />
             </div>
+
             <div className="sh-points">
               <h3>{product.highlights ? "Key highlights" : product.range.title}</h3>
               <ul>

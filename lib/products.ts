@@ -33,8 +33,8 @@ export type Product = {
   /** Exact on-page <h1> heading */
   h1: string;
   category: ProductCategory;
-  /** Page banner: the large outlined word and the photo beside it. */
-  banner: { word: string; image: string };
+  /** Wide photo behind the page title. It is tinted, with text over its left half. */
+  heroImage: string;
   /** Up to three headline figures beside the photos. Keep in step with specs and features. */
   stats?: { value: string; label: string }[];
   /** Photo in the dark key features panel. */
@@ -94,10 +94,10 @@ export const products: Product[] = [
       "German-technology uPVC windows and doors with multi-chamber profiles, up to 40 dB noise reduction and a 20-year warranty. Sliding, casement, tilt & turn and villa styles, made in Siliguri by SBM Gold.",
     h1: "uPVC Windows & Doors Manufacturer in Siliguri, North Bengal",
     category: "Doors & Windows",
-    banner: { word: "Windows", image: "/images/sbm/window-type-sliding.jpg" },
+    heroImage: "/images/sbm/blog-choosing-windows.jpg",
     stats: [
       { value: "20 years", label: "Product warranty" },
-      { value: "40 dB", label: "Noise cut, up to" },
+      { value: "40 dB", label: "Maximum noise cut" },
       { value: "10 years", label: "PEGO hardware warranty" },
     ],
     featureImage: "/images/sbm/window-type-villa.jpg",
@@ -221,7 +221,7 @@ export const products: Product[] = [
       "SBM Gold — the first uPVC window and door profile manufacturer in North East India. 32 profiles across 2-track, 2.5-track, 3-track sliding and casement systems, in white, full body and laminated finishes. Dealer and fabricator enquiries welcome.",
     h1: "uPVC Window & Door Profile Manufacturer — For Fabricators & Dealers",
     category: "Doors & Windows",
-    banner: { word: "Profiles", image: "/images/sbm/gallery-04.jpg" },
+    heroImage: "/images/sbm/gallery-04.jpg",
     stats: [
       { value: "32", label: "Profiles in the range" },
       { value: "15 years", label: "Profile warranty" },
@@ -331,7 +331,7 @@ export const products: Product[] = [
       "100% waterproof and termite-proof WPC door frames manufactured in Siliguri by SBM Gold. Ready to install and paint in 5×2.5, 4×2.5 and 3×2 inch sizes.",
     h1: "WPC Door Frames Manufacturer in Siliguri",
     category: "Doors & Windows",
-    banner: { word: "Frames", image: "/images/sbm/company-04.jpg" },
+    heroImage: "/images/sbm/company-04.jpg",
     stats: [
       { value: "100%", label: "Waterproof" },
       { value: "3", label: "Standard sizes" },
@@ -384,13 +384,13 @@ export const products: Product[] = [
       "SBM Gold manufactures IS 4984 HDPE pipes from 20 mm to 630 mm in PE63, PE80 and PE100, pressure classes PN 2.5 to PN 16, at its Fulbari plant near Siliguri. PHED and PWD approved. Get a quote today.",
     h1: "HDPE Pipe Manufacturer in Siliguri, West Bengal",
     category: "Pipes",
-    banner: { word: "HDPE", image: "/images/sbm/blog-hdpe-pipes.jpg" },
+    heroImage: "/images/sbm/emblem-01.jpg",
     stats: [
       { value: "630 mm", label: "Largest diameter" },
       { value: "PN 16", label: "Highest pressure class" },
       { value: "9", label: "Extrusion lines" },
     ],
-    featureImage: "/images/sbm/emblem-01.jpg",
+    featureImage: "/images/sbm/blog-hdpe-pipes.jpg",
     short:
       "IS 4984 : 2016 HDPE pipes from 20 mm to 630 mm in PE63, PE80 and PE100 (PN 2.5 to PN 16), made at our Fulbari plant near Siliguri. WB PHED and PWD approved.",
     tagline:
@@ -471,7 +471,7 @@ export const products: Product[] = [
       "BIS-licensed IS 4985 uPVC pipes for water supply and agriculture, 20 mm to 315 mm, plus IS 12818 casing pipe, made at SBM Gold's Fulbari plant, Siliguri. PHED approved.",
     h1: "uPVC Pipe Manufacturer — IS 4985, PHED Approved",
     category: "Pipes",
-    banner: { word: "uPVC", image: "/images/sbm/gallery-02.jpg" },
+    heroImage: "/images/sbm/gallery-02.jpg",
     stats: [
       { value: "315 mm", label: "Largest diameter" },
       { value: "PN 10", label: "Highest pressure class" },
@@ -542,7 +542,7 @@ export const products: Product[] = [
       "ISI-marked IS 12701 water tanks from 100 to 10,000 litres, in 2 to 4 layers, food-grade and UV-protected. Manufactured by SBM Gold, Siliguri.",
     h1: "Water Tank Manufacturer — ISI Marked, IS 12701",
     category: "Tanks & Finishes",
-    banner: { word: "Tanks", image: "/images/sbm/blog-water-tanks.jpg" },
+    heroImage: "/images/sbm/emblem-04.jpg",
     stats: [
       { value: "10,000 L", label: "Largest capacity" },
       { value: "4 layers", label: "Maximum, from 2" },
@@ -606,7 +606,7 @@ export const products: Product[] = [
       "SBM Gold wall putty, manufactured in Siliguri — a smooth, strong base for paint on interior and exterior walls.",
     h1: "Wall Putty Manufacturer in Siliguri",
     category: "Tanks & Finishes",
-    banner: { word: "Putty", image: "/images/sbm/gallery-01.jpg" },
+    heroImage: "/images/sbm/gallery-01.jpg",
     featureImage: "/images/sbm/recruit-slide-03.jpg",
     short:
       "White cement-based wall putty manufactured in Siliguri — a smooth, strong base for paint on interior and exterior walls with excellent adhesion.",
